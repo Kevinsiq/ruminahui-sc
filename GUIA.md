@@ -1,0 +1,448 @@
+# Guía de la web de Rumiñahui S.C.
+
+Manual para mantener la web **https://ruminahui-sc.pages.dev/** sin depender de nadie.
+Elaborada por **KObalytics**.
+
+---
+
+## Índice
+
+1. [Cómo funciona la web](#1-cómo-funciona-la-web)
+2. [Primeros pasos obligatorios](#2-primeros-pasos-obligatorios)
+3. [Cómo editar un archivo en GitHub](#3-cómo-editar-un-archivo-en-github)
+4. [Qué archivo cambia cada parte de la web](#4-qué-archivo-cambia-cada-parte-de-la-web)
+5. [Tareas del día a día](#5-tareas-del-día-a-día)
+6. [Fotos y logos](#6-fotos-y-logos)
+7. [Reglas para no romper un JSON](#7-reglas-para-no-romper-un-json)
+8. [Si algo sale mal](#8-si-algo-sale-mal)
+9. [Quitar o mover apartados de la portada](#9-quitar-o-mover-apartados-de-la-portada)
+10. [Añadir una página nueva](#10-añadir-una-página-nueva)
+11. [Añadir un apartado nuevo a la portada](#11-añadir-un-apartado-nuevo-a-la-portada)
+12. [Colores, letra y estilos](#12-colores-letra-y-estilos)
+13. [Dominio propio](#13-dominio-propio)
+14. [Trabajar desde tu computadora (opcional)](#14-trabajar-desde-tu-computadora-opcional)
+
+---
+
+## 1. Cómo funciona la web
+
+```
+Tú editas en GitHub  ──►  GitHub guarda el cambio  ──►  Cloudflare publica la web (1–2 min)
+```
+
+- **GitHub** (https://github.com/Kevinsiq/ruminahui-sc) guarda todos los archivos de la web.
+- **Cloudflare Pages** vuelve a publicar la web sola cada vez que guardas un cambio en GitHub. No tienes que entrar a Cloudflare para nada del día a día.
+- **El contenido** (partidos, jugadores, noticias…) está en archivos `.json` dentro de la carpeta `src/data/`. Son archivos de texto con un formato simple.
+- **El diseño** (cómo se ve) está en el código. Para el día a día no hace falta tocarlo.
+
+> Regla de oro: **contenido = JSON** (lo editas tú) · **estructura = código** (con cuidado, o pídelo a KObalytics).
+
+---
+
+## 2. Primeros pasos obligatorios
+
+La web se publicó con **datos de ejemplo**. Antes de compartirla, cambia esto:
+
+- [ ] **Número de WhatsApp** en `src/data/club.json`. El actual (`593990000000`) es falso.
+- [ ] **Correo, dirección y horario** en `src/data/club.json`.
+- [ ] **Redes sociales** en `src/data/club.json`. Pon los enlaces reales y borra las que no tengan.
+- [ ] **Jugadores** en `src/data/jugadores.json`.
+- [ ] **Partidos** en `src/data/partidos.json`. Los rivales actuales son inventados.
+- [ ] **Tabla de posiciones** en `src/data/tabla.json`.
+- [ ] **Noticias** en `src/data/noticias.json`.
+- [ ] **Patrocinadores** en `src/data/patrocinadores.json`.
+- [ ] **Escuela de fútbol** (categorías y horarios) en `src/data/escuela.json`.
+- [ ] **Fotos reales** en `public/fotos/` (ver sección 6).
+
+---
+
+## 3. Cómo editar un archivo en GitHub
+
+1. Entra a https://github.com/Kevinsiq/ruminahui-sc e inicia sesión.
+2. Abre la carpeta **`src`**, luego **`data`**, y haz clic en el archivo (por ejemplo `partidos.json`).
+3. Pulsa el **lápiz ✏️** arriba a la derecha.
+4. Cambia el texto.
+5. Pulsa el botón verde **Commit changes…**. En la ventana, escribe una descripción corta (por ejemplo "Resultado fecha 12") y pulsa **Commit changes**.
+6. Espera **1 a 2 minutos** y recarga la web. Si no ves el cambio, recarga con `Ctrl + F5`.
+
+También funciona desde el celular, en el navegador (no hace falta la app de GitHub).
+
+---
+
+## 4. Qué archivo cambia cada parte de la web
+
+Todos están en `src/data/`.
+
+| Parte de la web | Archivo | Qué contiene |
+|---|---|---|
+| Datos del club, WhatsApp, correo, redes, menú | `club.json` | nombre, barrio, lema, contacto, redes, enlaces del menú |
+| Slider grande de la portada | `slides.json` | título, texto, foto y botones de cada slide |
+| Tira de partidos, próximo partido, calendario | `partidos.json` | todos los partidos, jugados y por jugar |
+| Tabla de posiciones | `tabla.json` | partidos jugados, ganados, empatados, perdidos y goles de cada equipo |
+| Plantilla y jugador destacado | `jugadores.json` | dorsal, nombre, posición, edad y foto |
+| Noticias | `noticias.json` | título, fecha, resumen, foto y texto |
+| Patrocinadores | `patrocinadores.json` | grupos, nombres, logos y enlaces |
+| Escuela de fútbol | `escuela.json` | texto, foto del banner y categorías con horarios |
+| Tarjetas "Hazte socio" y "Escríbenos" | `socios.json` | título, texto, botón y mensaje de WhatsApp |
+
+### `club.json` — campos importantes
+
+```json
+"contacto": {
+  "whatsapp": "593987654321",
+  "whatsappTexto": "+593 98 765 4321",
+  "mensajeWhatsapp": "Hola Rumiñahui S.C., quiero más información.",
+  "email": "contacto@ruminahuisc.com",
+  ...
+}
+```
+
+- `whatsapp`: **código de país + número, sin `+`, sin espacios y sin el 0 inicial**. Ecuador: `593` + `987654321`.
+- `whatsappTexto`: cómo se muestra el número en la web (aquí sí puedes usar espacios y `+`).
+- `mensajeWhatsapp`: el mensaje que se escribe solo cuando alguien pulsa el botón de WhatsApp.
+- `historia.texto` y `historia.resaltado`: el texto grande de la portada. `resaltado` es la frase que sale con fondo rojo.
+- `menu`: los enlaces de la barra roja. `menuDesplegable`: las tarjetas que se abren con el botón ☰.
+
+---
+
+## 5. Tareas del día a día
+
+### Cargar el resultado de un partido
+
+En `partidos.json`, busca el partido y cambia los `null` por los goles:
+
+```json
+"golesLocal": null, "golesVisitante": null
+```
+pasa a
+```json
+"golesLocal": 2, "golesVisitante": 1
+```
+
+El partido pasa solo a **Resultados** y la cuenta regresiva salta al siguiente partido.
+
+### Añadir un partido nuevo
+
+Copia un bloque completo, desde `{` hasta `},`, pégalo debajo y cámbialo:
+
+```json
+{ "fecha": "2027-01-17T10:00:00-05:00", "competicion": "Liga barrial", "jornada": "Fecha 15",
+  "local": "Rumiñahui S.C.", "visitante": "Club Cóndores",
+  "golesLocal": null, "golesVisitante": null, "cancha": "Cancha El Pedregal" },
+```
+
+- **Fecha:** `AAAA-MM-DD`, luego `T`, luego la hora `HH:MM:00`, y siempre `-05:00` al final (hora de Ecuador). Ejemplo para el 17 de enero de 2027 a las 3 de la tarde: `"2027-01-17T15:00:00-05:00"`.
+- Escribe el nombre del club **exactamente** `Rumiñahui S.C.` para que salga el escudo.
+- El orden no importa: la web los ordena por fecha.
+
+### Actualizar la tabla
+
+En `tabla.json`, cambia los números de cada equipo y la fecha de `actualizado`:
+
+```json
+{ "equipo": "Rumiñahui S.C.", "pj": 12, "pg": 8, "pe": 3, "pp": 1, "gf": 25, "gc": 9 },
+```
+
+`pj` = jugados, `pg` = ganados, `pe` = empatados, `pp` = perdidos, `gf` = goles a favor, `gc` = goles en contra.
+**Los puntos, la diferencia de goles y el orden de la tabla se calculan solos.**
+
+### Publicar una noticia
+
+En `noticias.json`, copia un bloque y cámbialo:
+
+```json
+{
+  "slug": "gran-victoria-ante-los-andes",
+  "titulo": "Gran victoria ante Deportivo Los Andes",
+  "categoria": "Primer equipo",
+  "fecha": "2026-12-06",
+  "resumen": "Una frase que resume la noticia.",
+  "imagen": "/fotos/noticia-5.jpg",
+  "cuerpo": [
+    "Primer párrafo.",
+    "Segundo párrafo."
+  ]
+},
+```
+
+- `slug` es lo que aparece en la dirección (`/noticias/gran-victoria-ante-los-andes`): minúsculas, sin tildes, sin ñ y con guiones en lugar de espacios. **No puede repetirse.**
+- Las noticias se ordenan solas por fecha; las 3 más nuevas salen en la portada.
+- Si no tienes foto, deja `"imagen": ""` y sale una imagen con los colores del club.
+
+### Añadir o quitar un jugador
+
+En `jugadores.json`:
+
+```json
+{ "dorsal": 10, "nombre": "Bryan Lema", "posicion": "Mediocampista", "edad": 23, "imagen": "" },
+```
+
+La `posicion` debe ser una de estas: `Portero`, `Defensa`, `Mediocampista` o `Delantero`. Para quitar a un jugador, borra su línea completa.
+
+### Cambiar los slides de la portada
+
+En `slides.json`, cada slide tiene `titulo`, `texto`, `imagen` y `botones`. Cada botón tiene `texto` y `url`, por ejemplo `"/calendario"`, `"/plantilla"` o `"/#proximo-partido"`. Puedes tener 1, 2, 3 o más slides.
+
+---
+
+## 6. Fotos y logos
+
+### Reemplazar una foto de ejemplo (lo más fácil)
+
+1. En GitHub entra a `public` → `fotos`.
+2. Pulsa **Add file → Upload files**.
+3. Sube tu foto **con el mismo nombre** que la que quieres cambiar (por ejemplo `hero-1.jpg`) y pulsa **Commit changes**.
+
+| Archivo | Dónde sale | Formato recomendado |
+|---|---|---|
+| `hero-1.jpg`, `hero-2.jpg`, `hero-3.jpg` | Slider de la portada | horizontal, 1920 × 800 |
+| `noticia-1.jpg` … `noticia-4.jpg` | Noticias | horizontal, 1200 × 800 |
+| `escuela-1.jpg` | Banner de la escuela | horizontal, 1600 × 700 |
+
+### Foto nueva con otro nombre
+
+Súbela a `public/fotos/` y escribe su ruta en el JSON **empezando con `/fotos/`**. Ejemplo: `"imagen": "/fotos/jugador-10.jpg"`.
+
+### Logos de patrocinadores
+
+Súbelos a `public/fotos/` (mejor PNG con fondo transparente) y ponlos en `patrocinadores.json`:
+
+```json
+{ "nombre": "Ferretería El Pedregal", "logo": "/fotos/ferreteria.png", "url": "https://wa.me/593..." }
+```
+
+### Consejos
+
+- Usa **JPG** para fotos y **PNG** para logos.
+- Cada foto debería pesar **menos de 500 KB** para que la web cargue rápido con datos móviles. Puedes reducirlas gratis en https://squoosh.app.
+- Los nombres de archivo: minúsculas, sin espacios ni tildes (`jugador-10.jpg`, no `Jugador 10.JPG`).
+- El escudo es `public/escudo.png`. Si lo cambias, usa PNG con fondo transparente y cuadrado.
+
+---
+
+## 7. Reglas para no romper un JSON
+
+Un JSON es muy estricto. Estas son las reglas:
+
+1. Los textos van **entre comillas dobles**: `"Rumiñahui S.C."`. Las comillas simples `'` no sirven.
+2. Entre un elemento y el siguiente va **una coma**. **Después del último elemento no va coma.**
+   ```json
+   [
+     { "nombre": "A" },
+     { "nombre": "B" }      ← sin coma: es el último
+   ]
+   ```
+3. Los números y `null` van **sin comillas**: `"golesLocal": 2`, no `"golesLocal": "2"`.
+4. Cada `{` se cierra con `}` y cada `[` con `]`.
+5. Si un texto lleva comillas dobles dentro, escríbelas así: `\"`.
+
+**Truco:** antes de guardar, pega el contenido en https://jsonlint.com y pulsa *Validate JSON*. Si dice *Valid JSON*, está bien.
+
+---
+
+## 8. Si algo sale mal
+
+### La web no cambió
+
+- Espera 2 minutos y recarga con `Ctrl + F5`.
+- Revisa en Cloudflare: **Workers & Pages → ruminahui-sc → Deployments**.
+  - ✅ Verde: se publicó bien.
+  - ❌ Rojo: falló. **La web sigue mostrando la versión anterior; no se rompe.** Abre el despliegue fallido y mira el error. Casi siempre es una coma o una comilla en un JSON (sección 7).
+
+### Deshacer un cambio
+
+1. En GitHub, abre el archivo y pulsa **History** (arriba a la derecha).
+2. Abre el cambio anterior al error y pulsa **View file** (o los tres puntos `…` → *View file*).
+3. Copia el contenido, vuelve al archivo actual, pulsa ✏️, pega y guarda con **Commit changes**.
+
+---
+
+## 9. Quitar o mover apartados de la portada
+
+> Esto ya es **código**. Hazlo con calma y revisa la web después. Si falla, la web publicada no se rompe (sección 8).
+
+### La lista de apartados
+
+El archivo `src/app/page.tsx` tiene los apartados de la portada en el orden en que se ven:
+
+```tsx
+<HeroSlider slides={slides} />            // slider grande
+<MatchStrip partidos={partidos} />        // tira de partidos
+<NextMatch proximos={proximos} />         // próximo partido + cuenta regresiva
+<NewsSection noticias={noticias} />       // noticias
+<StandingsSection />                      // tabla de posiciones
+<SchoolBanner />                          // banner rojo de la escuela
+<SchoolSection />                         // tarjetas de categorías de la escuela
+<HistorySection />                        // texto grande "Desde 1989…"
+<PlayerSpotlight jugadores={jugadores} /> // jugador destacado
+<MemberCards />                           // "Hazte socio" + "Escríbenos"
+<Sponsors />                              // patrocinadores
+```
+
+- **Mover un apartado:** corta su línea y pégala en otra posición.
+- **Quitar un apartado:** borra su línea **y también su nombre en el `import` de arriba**. Si no lo borras del import, la web sigue funcionando, pero queda código sobrante.
+
+### Ejemplo completo: quitar la escuela de fútbol
+
+**Paso 1.** En `src/app/page.tsx` borra estas dos líneas:
+```tsx
+      <SchoolBanner />
+      <SchoolSection />
+```
+y, más arriba en el mismo archivo, estas dos:
+```tsx
+  SchoolBanner,
+  SchoolSection,
+```
+
+**Paso 2.** Quita los enlaces que llevaban a la escuela:
+
+| Archivo | Qué hacer |
+|---|---|
+| `src/data/club.json` | En `menu`, borra `{ "texto": "Escuela", "url": "/#escuela" },`. En `menuDesplegable`, borra la línea de "Escuela de fútbol" y cambia el título "Escuela y contacto" por "Contacto" |
+| `src/data/slides.json` | Borra el slide "Abiertas las inscripciones…" |
+| `src/components/club/Header.tsx` | En la línea `<Link href="/#escuela" ...>Escuela de fútbol</Link>` (barra azul superior), cambia `/#escuela` y el texto por otro destino, por ejemplo `/calendario` y `Calendario` |
+| `src/components/club/Footer.tsx` | Borra la línea `{ texto: "Escuela de fútbol", url: "/#escuela" },` |
+
+`escuela.json` puede quedarse: si no se usa, no aparece.
+
+### Nombres de los anclajes de la portada
+
+Para hacer enlaces a una parte de la portada, usa estas direcciones:
+
+| Dirección | Lleva a |
+|---|---|
+| `/#proximo-partido` | Próximo partido |
+| `/#noticias` | Noticias |
+| `/#clasificacion` | Tabla |
+| `/#escuela` | Escuela de fútbol |
+| `/#historia` | Historia |
+| `/#socios` | Hazte socio |
+| `/#patrocinadores` | Patrocinadores |
+| `/#contacto` | Pie con boletín y contacto |
+
+---
+
+## 10. Añadir una página nueva
+
+Cada carpeta dentro de `src/app/` es una página. Ejemplo: crear `ruminahui-sc.pages.dev/historia`.
+
+1. En GitHub pulsa **Add file → Create new file**.
+2. En el nombre escribe `src/app/historia/page.tsx` (al escribir `/` se crean las carpetas).
+3. Pega esto y cambia los textos:
+
+```tsx
+import type { Metadata } from "next";
+import { PageHero } from "@/components/club/Sections";
+
+export const metadata: Metadata = {
+  title: "Historia",
+  description: "Historia del Rumiñahui S.C., club del barrio El Pedregal desde 1989.",
+};
+
+export default function HistoriaPage() {
+  return (
+    <>
+      <PageHero kicker="El club" title="Historia" />
+
+      <section className="section">
+        <h2 className="sec-title">Desde 1989</h2>
+        <p>Aquí va el primer párrafo de la historia del club.</p>
+        <p>Aquí va el segundo párrafo.</p>
+      </section>
+    </>
+  );
+}
+```
+
+4. Pulsa **Commit changes**.
+5. Para que salga en el menú, en `src/data/club.json` añade dentro de `menu`:
+   ```json
+   { "texto": "Historia", "url": "/historia" },
+   ```
+
+La página nueva ya tiene la cabecera, el pie, los colores y la letra del resto de la web.
+
+**Piezas que puedes usar dentro de una página:**
+
+| Pieza | Para qué |
+|---|---|
+| `<PageHero kicker="…" title="…" />` | Banda azul con el título de la página |
+| `<section className="section">…</section>` | Bloque con los márgenes de la web |
+| `<h2 className="sec-title">…</h2>` | Título de sección en mayúsculas anchas |
+| `<StandingsTable light />` | La tabla de posiciones (importa `StandingsTable` de `@/components/club/Standings`) |
+| `<a className="btn-pill" href="…">…</a>` | Botón ovalado azul |
+
+---
+
+## 11. Añadir un apartado nuevo a la portada
+
+Un apartado nuevo (galería de fotos, títulos ganados, directiva…) siempre lleva 4 piezas:
+
+1. **Un JSON** con el contenido en `src/data/` (por ejemplo `galeria.json`).
+2. **Un componente** que lo dibuja, en `src/components/club/`.
+3. **Su estilo** en `src/app/club.css`.
+4. **Una línea** en `src/app/page.tsx`, en la posición donde debe salir.
+
+Esto requiere conocimientos de React. **Recomendación:** pídelo a KObalytics indicando qué apartado quieres y dónde, y se entrega con su JSON listo para editar.
+
+---
+
+## 12. Colores, letra y estilos
+
+- Los colores están al inicio de `src/app/globals.css`:
+  ```css
+  --rojo: #d91e36;    /* color principal */
+  --marino: #0c1f42;  /* azul marino */
+  ```
+  Si cambias uno, cambia en toda la web.
+- La letra es **Roboto Flex** (Google Fonts) y se configura en `src/app/layout.tsx`.
+- Los estilos de cada apartado están en `src/app/club.css`, separados con comentarios (`/* ---------- Cabecera ---------- */`, etc.).
+- La web está forzada a **modo claro**: no cambia aunque el celular esté en modo oscuro.
+
+---
+
+## 13. Dominio propio
+
+Para usar una dirección como `ruminahuisc.com` en lugar de `ruminahui-sc.pages.dev`:
+
+1. Compra el dominio (en Cloudflare o en otro proveedor).
+2. En Cloudflare: **Workers & Pages → ruminahui-sc → Custom domains → Set up a custom domain**, y sigue los pasos.
+3. En `src/app/layout.tsx`, cambia esta línea por el dominio nuevo:
+   ```tsx
+   metadataBase: new URL("https://ruminahui-sc.pages.dev"),
+   ```
+   Así las vistas previas al compartir el enlace en WhatsApp y Facebook muestran bien la imagen.
+
+---
+
+## 14. Trabajar desde tu computadora (opcional)
+
+Solo hace falta para cambios grandes de código, porque permite ver el resultado antes de publicarlo.
+
+**Requisitos:** Node.js 20 o superior, Git y Visual Studio Code.
+
+```powershell
+cd C:\web
+git clone https://github.com/Kevinsiq/ruminahui-sc.git
+cd ruminahui-sc
+npm install
+npm run dev
+```
+
+Abre http://localhost:3000. Cada cambio que guardes se ve al instante. Cuando esté listo:
+
+```powershell
+npm run build
+git add -A
+git commit -m "Describe el cambio"
+git push
+```
+
+`npm run build` sirve para comprobar que no haya errores antes de subir. Si falla aquí, también fallaría en Cloudflare.
+
+> **Importante en Windows:** usa una carpeta con ruta corta (como `C:\web\ruminahui-sc`). En rutas muy largas Windows no deja compilar y sale el error *"path length … exceeds max length"*.
+
+---
+
+*Web y guía desarrolladas por **KObalytics** para Rumiñahui S.C. — El Pedregal, Ecuador.*

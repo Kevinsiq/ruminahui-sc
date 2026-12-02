@@ -5,6 +5,12 @@ Web del club de fútbol barrial **Rumiñahui S.C.** (barrio El Pedregal, Ecuador
 Hecha con Next.js 16 y exportada como **sitio estático** (carpeta `out/`), lista para publicar gratis en Cloudflare Pages.
 **Todo el contenido está en archivos JSON dentro de `src/data/`**: para actualizar la web no hace falta tocar componentes.
 
+**Web publicada:** https://ruminahui-sc.pages.dev/
+
+> 📘 **¿Vas a mantener la web? Lee la [Guía de uso (GUIA.md)](GUIA.md):** cómo editar cada parte paso a paso desde GitHub, fotos, errores, quitar o añadir apartados y páginas.
+
+Desarrollada por **KObalytics**.
+
 ## Páginas
 
 | Ruta | Contenido |
@@ -116,3 +122,7 @@ docs/research/       ← inventario de medidas del diseño de referencia
 ```
 
 El diseño se basó en la estructura, la maquetación y las medidas de un sitio de club profesional (ver `docs/research/referencia.md`). No se usó ninguna imagen, logo, ícono, fuente ni texto de ese sitio.
+
+---
+
+Desarrollo: **KObalytics** · Cliente: Rumiñahui S.C., El Pedregal, Ecuador.
