@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Completa los campos marcados [Por completar]. En los textos puedes usar {club}, {razonSocial}, {ruc}, {representante}, {direccion}, {email}, {emailDatos}, {whatsapp} y {actualizado}: se reemplazan solos.",
+  "_ayuda": "Completa los campos marcados [Por completar]. En los textos puedes usar {club}, {razonSocial}, {ruc}, {representante}, {direccion}, {email}, {emailDatos}, {whatsapp}, {credito} y {actualizado}: se reemplazan solos.",
   "responsable": {
     "razonSocial": "[Por completar: nombre legal del club, p. ej. Club Deportivo Barrial Rumiñahui]",
     "ruc": "[Por completar: RUC o número de acuerdo ministerial / registro]",
@@ -163,7 +163,7 @@
         },
         {
           "titulo": "8. Diseño y desarrollo",
-          "parrafos": ["Web diseñada y desarrollada por KObalytics. Última actualización: {actualizado}."]
+          "parrafos": ["Web diseñada y desarrollada por {credito}. Última actualización: {actualizado}."]
         }
       ]
     },

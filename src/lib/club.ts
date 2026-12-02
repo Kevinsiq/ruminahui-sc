@@ -105,6 +105,7 @@ export function textoLegal(s: string) {
     emailDatos: r.emailDatos || club.contacto.email,
     email: club.contacto.email,
     whatsapp: club.contacto.whatsappTexto,
+    credito: club.credito?.nombre ?? "",
     actualizado: fechaLarga(legal.actualizado),
   };
   return s.replace(/\{(\w+)\}/g, (m, k: string) => v[k] ?? m);
