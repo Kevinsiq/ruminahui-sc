@@ -19,6 +19,8 @@ export interface Club {
   lema: string;
   descripcion: string;
   liga: string;
+  /** Crédito de quien diseñó la web (pie de página). Deja "url" vacío si no hay web. */
+  credito?: { texto: string; nombre: string; url?: string };
   historia: { texto: string; resaltado: string; boton: string };
   contacto: {
     whatsapp: string;

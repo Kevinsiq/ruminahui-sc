@@ -21,6 +21,10 @@ export const metadata: Metadata = {
   title: { default: title, template: `%s | ${club.nombre}` },
   description: `${club.descripcion} Partidos, resultados, plantilla, clasificación de la liga barrial, escuela de fútbol y noticias.`,
   applicationName: club.nombre,
+  ...(club.credito && {
+    authors: [{ name: club.credito.nombre, url: club.credito.url || undefined }],
+    creator: club.credito.nombre,
+  }),
   keywords: ["Rumiñahui S.C.", "El Pedregal", "fútbol barrial", "Ecuador", "liga barrial", "escuela de fútbol"],
   openGraph: {
     type: "website",

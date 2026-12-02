@@ -565,6 +565,9 @@
 }
 .footer__legal p { margin: 0; }
 .footer__lema { font-weight: 700; color: var(--rojo); text-transform: uppercase; font-stretch: 151%; }
+.footer__credit { font-size: 13px; color: var(--texto-suave); }
+.footer__credit strong { color: var(--marino); font-weight: 700; letter-spacing: 0.3px; }
+.footer__credit a:hover strong { color: var(--rojo); }
 @media (max-width: 1023px) {
   .footer__upper { grid-template-columns: 1fr; gap: 40px; padding-top: 50px; padding-bottom: 30px; }
   .newsletter__title { font-size: 24px; line-height: 32px; }

@@ -7,6 +7,11 @@
   "lema": "Garra de guerrero",
   "descripcion": "Club de fútbol barrial del barrio El Pedregal, Ecuador. Desde 1989 con garra de guerrero.",
   "liga": "Liga Deportiva Barrial El Pedregal",
+  "credito": {
+    "texto": "Diseño y desarrollo web:",
+    "nombre": "KObalytics",
+    "url": ""
+  },
   "historia": {
     "texto": "Desde 1989 defendemos los colores de El Pedregal. Somos un club de barrio, de familias y de vecinos, que juega cada partido con",
     "resaltado": "garra de guerrero",

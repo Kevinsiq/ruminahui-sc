@@ -59,6 +59,18 @@ export function Footer() {
       <div className="footer__legal wrap">
         <p>© {year} {club.nombre} · {club.barrio}, {club.pais} · Fundado en {club.fundacion}</p>
         <p className="footer__lema">“{club.lema}”</p>
+        {club.credito && (
+          <p className="footer__credit">
+            {club.credito.texto}{" "}
+            {club.credito.url ? (
+              <a href={club.credito.url} target="_blank" rel="noopener noreferrer" className="link">
+                <strong>{club.credito.nombre}</strong>
+              </a>
+            ) : (
+              <strong>{club.credito.nombre}</strong>
+            )}
+          </p>
+        )}
       </div>
     </footer>
   );

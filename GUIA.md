@@ -102,6 +102,7 @@ Todos están en `src/data/`.
 - `mensajeWhatsapp`: el mensaje que se escribe solo cuando alguien pulsa el botón de WhatsApp.
 - `historia.texto` y `historia.resaltado`: el texto grande de la portada. `resaltado` es la frase que sale con fondo rojo.
 - `menu`: los enlaces de la barra roja. `menuDesplegable`: las tarjetas que se abren con el botón ☰.
+- `credito`: el texto "Diseño y desarrollo web: KObalytics" del pie de página. Si pones una dirección en `url` (por ejemplo `"https://kobalytics.com"`), el nombre se vuelve un enlace.
 
 ---
 
