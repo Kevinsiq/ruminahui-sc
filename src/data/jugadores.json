@@ -1,0 +1,15 @@
+[
+  { "dorsal": 1, "nombre": "Carlos Quishpe", "posicion": "Portero", "edad": 28, "imagen": "" },
+  { "dorsal": 12, "nombre": "Andrés Tipán", "posicion": "Portero", "edad": 22, "imagen": "" },
+  { "dorsal": 2, "nombre": "Luis Chicaiza", "posicion": "Defensa", "edad": 25, "imagen": "" },
+  { "dorsal": 3, "nombre": "Jorge Cumbal", "posicion": "Defensa", "edad": 30, "imagen": "" },
+  { "dorsal": 4, "nombre": "Diego Simbaña", "posicion": "Defensa", "edad": 27, "imagen": "" },
+  { "dorsal": 5, "nombre": "Marco Guamán", "posicion": "Defensa", "edad": 24, "imagen": "" },
+  { "dorsal": 6, "nombre": "Pablo Toapanta", "posicion": "Mediocampista", "edad": 26, "imagen": "" },
+  { "dorsal": 8, "nombre": "Kevin Pilataxi", "posicion": "Mediocampista", "edad": 21, "imagen": "" },
+  { "dorsal": 10, "nombre": "Bryan Lema", "posicion": "Mediocampista", "edad": 23, "imagen": "" },
+  { "dorsal": 14, "nombre": "Santiago Collaguazo", "posicion": "Mediocampista", "edad": 19, "imagen": "" },
+  { "dorsal": 7, "nombre": "Jefferson Caiza", "posicion": "Delantero", "edad": 24, "imagen": "" },
+  { "dorsal": 9, "nombre": "Wilson Taco", "posicion": "Delantero", "edad": 29, "imagen": "" },
+  { "dorsal": 11, "nombre": "Alex Sangucho", "posicion": "Delantero", "edad": 20, "imagen": "" }
+]

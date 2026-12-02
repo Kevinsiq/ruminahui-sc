@@ -1,0 +1,11 @@
+[
+  { "fecha": "2026-11-01T10:00:00-05:00", "competicion": "Liga barrial", "jornada": "Fecha 8", "local": "Rumiñahui S.C.", "visitante": "Deportivo San Juan", "golesLocal": 2, "golesVisitante": 0, "cancha": "Cancha El Pedregal" },
+  { "fecha": "2026-11-08T10:00:00-05:00", "competicion": "Liga barrial", "jornada": "Fecha 9", "local": "Atlético La Loma", "visitante": "Rumiñahui S.C.", "golesLocal": 1, "golesVisitante": 1, "cancha": "Cancha La Loma" },
+  { "fecha": "2026-11-15T10:00:00-05:00", "competicion": "Liga barrial", "jornada": "Fecha 10", "local": "Rumiñahui S.C.", "visitante": "Unión Vecinal", "golesLocal": 0, "golesVisitante": 1, "cancha": "Cancha El Pedregal" },
+  { "fecha": "2026-11-22T10:00:00-05:00", "competicion": "Copa del barrio", "jornada": "Cuartos", "local": "Estrella del Sur", "visitante": "Rumiñahui S.C.", "golesLocal": 0, "golesVisitante": 2, "cancha": "Cancha Estrella del Sur" },
+  { "fecha": "2026-11-29T10:00:00-05:00", "competicion": "Liga barrial", "jornada": "Fecha 11", "local": "Rumiñahui S.C.", "visitante": "Juventud Pedregal", "golesLocal": 3, "golesVisitante": 1, "cancha": "Cancha El Pedregal" },
+  { "fecha": "2026-12-06T10:00:00-05:00", "competicion": "Liga barrial", "jornada": "Fecha 12", "local": "Rumiñahui S.C.", "visitante": "Deportivo Los Andes", "golesLocal": null, "golesVisitante": null, "cancha": "Cancha El Pedregal" },
+  { "fecha": "2026-12-13T11:00:00-05:00", "competicion": "Copa del barrio", "jornada": "Semifinal", "local": "Club Cóndores", "visitante": "Rumiñahui S.C.", "golesLocal": null, "golesVisitante": null, "cancha": "Cancha Los Cóndores" },
+  { "fecha": "2026-12-20T10:00:00-05:00", "competicion": "Liga barrial", "jornada": "Fecha 13", "local": "Rumiñahui S.C.", "visitante": "Atlético La Loma", "golesLocal": null, "golesVisitante": null, "cancha": "Cancha El Pedregal" },
+  { "fecha": "2027-01-10T10:00:00-05:00", "competicion": "Liga barrial", "jornada": "Fecha 14", "local": "Unión Vecinal", "visitante": "Rumiñahui S.C.", "golesLocal": null, "golesVisitante": null, "cancha": "Cancha Unión Vecinal" }
+]

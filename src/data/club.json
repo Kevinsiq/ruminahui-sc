@@ -1,0 +1,69 @@
+{
+  "nombre": "Rumiñahui S.C.",
+  "nombreCorto": "Rumiñahui",
+  "barrio": "El Pedregal",
+  "pais": "Ecuador",
+  "fundacion": 1989,
+  "lema": "Garra de guerrero",
+  "descripcion": "Club de fútbol barrial del barrio El Pedregal, Ecuador. Desde 1989 con garra de guerrero.",
+  "liga": "Liga Deportiva Barrial El Pedregal",
+  "historia": {
+    "texto": "Desde 1989 defendemos los colores de El Pedregal. Somos un club de barrio, de familias y de vecinos, que juega cada partido con",
+    "resaltado": "garra de guerrero",
+    "boton": "Conoce nuestra historia"
+  },
+  "contacto": {
+    "whatsapp": "593990000000",
+    "whatsappTexto": "+593 99 000 0000",
+    "mensajeWhatsapp": "Hola Rumiñahui S.C., quiero más información.",
+    "email": "contacto@ruminahuisc.com",
+    "direccion": "Cancha del barrio El Pedregal",
+    "ciudad": "El Pedregal, Ecuador",
+    "horario": "Entrenamientos martes y jueves 18:00 · Partidos los domingos"
+  },
+  "redes": [
+    { "nombre": "Facebook", "url": "https://facebook.com/" },
+    { "nombre": "Instagram", "url": "https://instagram.com/" },
+    { "nombre": "TikTok", "url": "https://tiktok.com/" },
+    { "nombre": "YouTube", "url": "https://youtube.com/" }
+  ],
+  "menu": [
+    { "texto": "Noticias", "url": "/noticias" },
+    { "texto": "Plantilla", "url": "/plantilla" },
+    { "texto": "Calendario", "url": "/calendario" },
+    { "texto": "Escuela", "url": "/#escuela" },
+    { "texto": "Contacto", "url": "/#contacto" }
+  ],
+  "menuDesplegable": [
+    {
+      "titulo": "El club",
+      "enlaces": [
+        { "texto": "Historia", "url": "/#historia" },
+        { "texto": "Hazte socio", "url": "/#socios" },
+        { "texto": "Patrocinadores", "url": "/#patrocinadores" }
+      ]
+    },
+    {
+      "titulo": "Primer equipo",
+      "enlaces": [
+        { "texto": "Plantilla", "url": "/plantilla" },
+        { "texto": "Calendario y resultados", "url": "/calendario" },
+        { "texto": "Clasificación", "url": "/calendario#clasificacion" }
+      ]
+    },
+    {
+      "titulo": "Actualidad",
+      "enlaces": [
+        { "texto": "Noticias", "url": "/noticias" },
+        { "texto": "Próximo partido", "url": "/#proximo-partido" }
+      ]
+    },
+    {
+      "titulo": "Escuela y contacto",
+      "enlaces": [
+        { "texto": "Escuela de fútbol", "url": "/#escuela" },
+        { "texto": "Contacto", "url": "/#contacto" }
+      ]
+    }
+  ]
+}

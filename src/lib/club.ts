@@ -1,0 +1,138 @@
+// Acceso tipado a los JSON de src/data. Edita los JSON, no este archivo.
+import clubData from "@/data/club.json";
+import slidesData from "@/data/slides.json";
+import partidosData from "@/data/partidos.json";
+import tablaData from "@/data/tabla.json";
+import jugadoresData from "@/data/jugadores.json";
+import noticiasData from "@/data/noticias.json";
+import patrocinadoresData from "@/data/patrocinadores.json";
+import escuelaData from "@/data/escuela.json";
+import sociosData from "@/data/socios.json";
+
+export interface Enlace { texto: string; url: string }
+export interface Club {
+  nombre: string;
+  nombreCorto: string;
+  barrio: string;
+  pais: string;
+  fundacion: number;
+  lema: string;
+  descripcion: string;
+  liga: string;
+  historia: { texto: string; resaltado: string; boton: string };
+  contacto: {
+    whatsapp: string;
+    whatsappTexto: string;
+    mensajeWhatsapp: string;
+    email: string;
+    direccion: string;
+    ciudad: string;
+    horario: string;
+  };
+  redes: { nombre: string; url: string }[];
+  menu: Enlace[];
+  menuDesplegable: { titulo: string; enlaces: Enlace[] }[];
+}
+export interface Slide { titulo: string; texto: string; imagen?: string; botones: Enlace[] }
+export interface Partido {
+  fecha: string;
+  competicion: string;
+  jornada: string;
+  local: string;
+  visitante: string;
+  golesLocal: number | null;
+  golesVisitante: number | null;
+  cancha: string;
+}
+export interface FilaTabla { equipo: string; pj: number; pg: number; pe: number; pp: number; gf: number; gc: number }
+export interface Tabla { liga: string; temporada: string; actualizado: string; equipos: FilaTabla[] }
+export interface Jugador { dorsal: number; nombre: string; posicion: string; edad?: number; imagen?: string }
+export interface Noticia {
+  slug: string;
+  titulo: string;
+  categoria: string;
+  fecha: string;
+  resumen: string;
+  imagen?: string;
+  cuerpo: string[];
+}
+export interface GrupoPatrocinadores { grupo: string; items: { nombre: string; logo?: string; url?: string }[] }
+export interface Escuela {
+  titulo: string;
+  texto: string;
+  imagen?: string;
+  categorias: { nombre: string; edades: string; horario: string }[];
+}
+export interface TarjetaSocio { titulo: string; texto: string; boton: string; mensajeWhatsapp: string }
+
+export const club = clubData as Club;
+export const slides = slidesData as Slide[];
+export const partidos = (partidosData as Partido[])
+  .slice()
+  .sort((a, b) => a.fecha.localeCompare(b.fecha));
+export const tabla = tablaData as Tabla;
+export const jugadores = (jugadoresData as Jugador[]).slice().sort((a, b) => a.dorsal - b.dorsal);
+export const noticias = (noticiasData as Noticia[]).slice().sort((a, b) => b.fecha.localeCompare(a.fecha));
+export const patrocinadores = patrocinadoresData as GrupoPatrocinadores[];
+export const escuela = escuelaData as Escuela;
+export const socios = sociosData as TarjetaSocio[];
+
+export const POSICIONES = ["Portero", "Defensa", "Mediocampista", "Delantero"] as const;
+
+/** Un partido está jugado cuando tiene goles cargados en el JSON. */
+export const jugado = (p: Partido) => p.golesLocal !== null && p.golesVisitante !== null;
+export const esClub = (equipo: string) => equipo.trim().toLowerCase() === club.nombre.toLowerCase();
+
+export const resultados = partidos.filter(jugado).reverse();
+export const proximos = partidos.filter((p) => !jugado(p));
+
+export function waLink(mensaje = club.contacto.mensajeWhatsapp) {
+  return `https://wa.me/${club.contacto.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+}
+
+// Fechas en hora de Ecuador (UTC-5, sin horario de verano). Formato propio para que
+// el HTML generado y el navegador muestren exactamente lo mismo.
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const pad = (n: number) => String(n).padStart(2, "0");
+function ec(iso: string) {
+  // Las fechas sin hora ("2026-11-29") se toman como mediodía para no cambiar de día.
+  const ms = Date.parse(iso.length <= 10 ? `${iso}T12:00:00-05:00` : iso);
+  return new Date(ms - 5 * 3600 * 1000);
+}
+export function fechaLarga(iso: string) {
+  const d = ec(iso);
+  return `${d.getUTCDate()} de ${MESES[d.getUTCMonth()]} de ${d.getUTCFullYear()}`;
+}
+export function fechaCorta(iso: string) {
+  const d = ec(iso);
+  return `${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}`;
+}
+export function hora(iso: string) {
+  const d = ec(iso);
+  return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+}
+export function diaHora(iso: string) {
+  return `${DIAS[ec(iso).getUTCDay()].slice(0, 3).toUpperCase()}, ${hora(iso)}`;
+}
+export function fechaPartido(iso: string) {
+  const d = ec(iso);
+  return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]} · ${hora(iso)}`;
+}
+
+export function iniciales(equipo: string) {
+  return equipo
+    .replace(/[^\p{L}\s]/gu, "")
+    .split(/\s+/)
+    .filter((w) => w.length > 2 || /^[A-ZÁÉÍÓÚÑ]/.test(w))
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+}
+
+export function tablaOrdenada() {
+  return tabla.equipos
+    .map((e) => ({ ...e, pts: e.pg * 3 + e.pe, dg: e.gf - e.gc }))
+    .sort((a, b) => b.pts - a.pts || b.dg - a.dg || b.gf - a.gf);
+}
