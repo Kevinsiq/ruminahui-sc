@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { waLink } from "@/lib/club";
+import Link from "next/link";
+import { legal, textoLegal, waLink } from "@/lib/club";
 
 /**
  * Boletín sin servidor: al enviar abre WhatsApp con un mensaje de suscripción.
@@ -42,8 +43,12 @@ export function Newsletter() {
       </label>
       <label className="newsletter__check">
         <input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} />
-        <span>Acepto que el club me contacte con noticias y avisos de partidos.</span>
+        <span>
+          {textoLegal(legal.consentimientoBoletin)}{" "}
+          <Link href="/privacidad">política de privacidad</Link>.
+        </span>
       </label>
+      <p className="newsletter__nota">{legal.avisoBoletin}</p>
       {sent && <p className="newsletter__ok">¡Gracias! Termina la suscripción en WhatsApp.</p>}
     </form>
   );

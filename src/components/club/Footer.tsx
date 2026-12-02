@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { club, waLink } from "@/lib/club";
+import { club, legal, waLink } from "@/lib/club";
 import { Newsletter } from "./Newsletter";
 
 const LINKS = [
@@ -58,6 +58,11 @@ export function Footer() {
 
       <div className="footer__legal wrap">
         <p>© {year} {club.nombre} · {club.barrio}, {club.pais} · Fundado en {club.fundacion}</p>
+        <nav className="footer__legal-links" aria-label="Información legal">
+          {legal.enlaces.map((e) => (
+            <Link key={e.url} href={e.url} className="link">{e.texto}</Link>
+          ))}
+        </nav>
         <p className="footer__lema">“{club.lema}”</p>
         {club.credito && (
           <p className="footer__credit">

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { club, escuela, socios, patrocinadores, waLink } from "@/lib/club";
+import { club, escuela, legal, socios, patrocinadores, waLink } from "@/lib/club";
 import { Reveal } from "./Reveal";
 
 /** Banner a todo el ancho (285px en la referencia) que lleva a la escuela. */
@@ -44,6 +44,9 @@ export function SchoolSection() {
           </article>
         ))}
       </div>
+      <p className="school__aviso">
+        {legal.avisoEscuela} <Link href="/privacidad">política de privacidad</Link>.
+      </p>
     </section>
   );
 }

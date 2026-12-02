@@ -21,6 +21,7 @@ Elaborada por **KObalytics**.
 12. [Colores, letra y estilos](#12-colores-letra-y-estilos)
 13. [Dominio propio](#13-dominio-propio)
 14. [Trabajar desde tu computadora (opcional)](#14-trabajar-desde-tu-computadora-opcional)
+15. [Páginas legales y protección de datos](#15-páginas-legales-y-protección-de-datos)
 
 ---
 
@@ -84,6 +85,7 @@ Todos están en `src/data/`.
 | Patrocinadores | `patrocinadores.json` | grupos, nombres, logos y enlaces |
 | Escuela de fútbol | `escuela.json` | texto, foto del banner y categorías con horarios |
 | Tarjetas "Hazte socio" y "Escríbenos" | `socios.json` | título, texto, botón y mensaje de WhatsApp |
+| Privacidad, aviso legal, cookies y textos de consentimiento | `legal.json` | datos del responsable (razón social, RUC, representante, dirección), textos de las 3 páginas legales y avisos del boletín y la escuela |
 
 ### `club.json` — campos importantes
 
@@ -443,6 +445,19 @@ git push
 `npm run build` sirve para comprobar que no haya errores antes de subir. Si falla aquí, también fallaría en Cloudflare.
 
 > **Importante en Windows:** usa una carpeta con ruta corta (como `C:\web\ruminahui-sc`). En rutas muy largas Windows no deja compilar y sale el error *"path length … exceeds max length"*.
+
+---
+
+## 15. Páginas legales y protección de datos
+
+La web tiene tres páginas legales enlazadas en el pie: **/privacidad**, **/aviso-legal** y **/cookies**. Todo su texto está en `src/data/legal.json`.
+
+1. Abre `legal.json` y completa en `responsable` la razón social, el RUC o registro, el representante legal y la dirección. Mientras falten, salen **resaltados en amarillo** en la web.
+2. Si cambias algo de la política, actualiza `actualizado` con la fecha (formato `AAAA-MM-DD`).
+3. En los textos puedes escribir `{club}`, `{email}`, `{ruc}`… y la web pone el dato real.
+4. La lista completa de lo que el club debe hacer fuera de la web (autorizaciones de fotos de menores, permisos de patrocinadores, cómo responder solicitudes) está en [`docs/CUMPLIMIENTO-LEGAL.md`](docs/CUMPLIMIENTO-LEGAL.md).
+
+> Si algún día añades estadísticas de visitas (Google Analytics, etc.), un formulario que guarde datos o una tienda, hay que añadir un aviso de cookies y revisar la política antes de publicarlo.
 
 ---
 

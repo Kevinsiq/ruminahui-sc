@@ -8,6 +8,7 @@ import noticiasData from "@/data/noticias.json";
 import patrocinadoresData from "@/data/patrocinadores.json";
 import escuelaData from "@/data/escuela.json";
 import sociosData from "@/data/socios.json";
+import legalData from "@/data/legal.json";
 
 export interface Enlace { texto: string; url: string }
 export interface Club {
@@ -78,6 +79,36 @@ export const noticias = (noticiasData as Noticia[]).slice().sort((a, b) => b.fec
 export const patrocinadores = patrocinadoresData as GrupoPatrocinadores[];
 export const escuela = escuelaData as Escuela;
 export const socios = sociosData as TarjetaSocio[];
+
+export interface SeccionLegal { titulo: string; parrafos?: string[]; lista?: string[] }
+export interface PaginaLegal { titulo: string; kicker: string; intro: string; secciones: SeccionLegal[] }
+export interface Legal {
+  responsable: { razonSocial: string; ruc: string; representante: string; direccion: string; emailDatos: string };
+  actualizado: string;
+  enlaces: Enlace[];
+  consentimientoBoletin: string;
+  avisoBoletin: string;
+  avisoEscuela: string;
+  paginas: Record<"privacidad" | "aviso-legal" | "cookies", PaginaLegal>;
+}
+export const legal = legalData as Legal;
+
+/** Reemplaza {club}, {ruc}, {email}… en los textos de legal.json. */
+export function textoLegal(s: string) {
+  const r = legal.responsable;
+  const v: Record<string, string> = {
+    club: club.nombre,
+    razonSocial: r.razonSocial,
+    ruc: r.ruc,
+    representante: r.representante,
+    direccion: r.direccion,
+    emailDatos: r.emailDatos || club.contacto.email,
+    email: club.contacto.email,
+    whatsapp: club.contacto.whatsappTexto,
+    actualizado: fechaLarga(legal.actualizado),
+  };
+  return s.replace(/\{(\w+)\}/g, (m, k: string) => v[k] ?? m);
+}
 
 export const POSICIONES = ["Portero", "Defensa", "Mediocampista", "Delantero"] as const;
 

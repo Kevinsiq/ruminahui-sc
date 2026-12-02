@@ -690,3 +690,24 @@
   .article__img { height: 240px; }
   .article__body { font-size: 16px; line-height: 26px; }
 }
+
+/* ---------- Páginas legales ---------- */
+.legal { max-width: calc(900px + 2 * var(--gutter)); }
+.legal__intro { margin: 0 0 40px; font-size: 18px; line-height: 30px; color: var(--marino); }
+.legal__sec { margin-bottom: 36px; font-size: 15px; line-height: 26px; }
+.legal__sec p { margin: 0 0 12px; }
+.legal__sec ul { margin: 0 0 12px; padding-left: 20px; }
+.legal__sec li { margin-bottom: 6px; }
+.legal__sec li::marker { color: var(--rojo); }
+.legal__h { margin: 0 0 12px; font-size: 22px; line-height: 30px; font-weight: 700; font-stretch: 151%; text-transform: uppercase; color: var(--marino); }
+.legal__pendiente { background: #fff1b8; color: var(--marino); padding: 0 4px; border-radius: 3px; }
+.legal__nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 50px; }
+.footer__legal-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.footer__legal-links a { font-size: 13px; }
+.newsletter__check a, .school__aviso a { text-decoration: underline; }
+.newsletter__nota { margin: 10px 0 0; font-size: 11px; line-height: 16px; color: var(--texto-suave); }
+.school__aviso { margin: 24px 0 0; max-width: 760px; font-size: 13px; line-height: 20px; color: var(--texto-suave); }
+@media (max-width: 767px) {
+  .legal__intro { font-size: 16px; line-height: 26px; }
+  .legal__h { font-size: 18px; line-height: 26px; }
+}

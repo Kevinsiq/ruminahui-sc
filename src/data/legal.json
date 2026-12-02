@@ -1,0 +1,193 @@
+{
+  "_ayuda": "Completa los campos marcados [Por completar]. En los textos puedes usar {club}, {razonSocial}, {ruc}, {representante}, {direccion}, {email}, {emailDatos}, {whatsapp} y {actualizado}: se reemplazan solos.",
+  "responsable": {
+    "razonSocial": "[Por completar: nombre legal del club, p. ej. Club Deportivo Barrial Rumiñahui]",
+    "ruc": "[Por completar: RUC o número de acuerdo ministerial / registro]",
+    "representante": "[Por completar: nombre del presidente o representante legal]",
+    "direccion": "[Por completar: dirección completa de la sede o de la cancha]",
+    "emailDatos": "contacto@ruminahuisc.com"
+  },
+  "actualizado": "2026-12-02",
+  "enlaces": [
+    { "texto": "Política de privacidad", "url": "/privacidad" },
+    { "texto": "Aviso legal", "url": "/aviso-legal" },
+    { "texto": "Cookies", "url": "/cookies" }
+  ],
+  "consentimientoBoletin": "Acepto que {club} trate mi correo para enviarme noticias y avisos de partidos, según la",
+  "avisoBoletin": "Al enviar se abre WhatsApp (servicio de Meta) con tu correo en el mensaje. Puedes darte de baja cuando quieras.",
+  "avisoEscuela": "Para inscribir a un menor de edad pediremos la autorización firmada de su madre, padre o representante legal, también para el uso de fotos y videos. Más información en nuestra",
+  "paginas": {
+    "privacidad": {
+      "titulo": "Política de privacidad",
+      "kicker": "Protección de datos personales",
+      "intro": "En {club} cuidamos los datos de nuestros socios, jugadores, familias y vecinos. Esta política explica qué datos tratamos, para qué y cómo puedes ejercer tus derechos, conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP) y su Reglamento General.",
+      "secciones": [
+        {
+          "titulo": "1. Responsable del tratamiento",
+          "lista": [
+            "Responsable: {razonSocial} ({club})",
+            "RUC / registro: {ruc}",
+            "Representante legal: {representante}",
+            "Dirección: {direccion}",
+            "Correo para temas de datos personales: {emailDatos}",
+            "WhatsApp: {whatsapp}"
+          ]
+        },
+        {
+          "titulo": "2. Qué datos tratamos",
+          "parrafos": ["Esta web no tiene formularios que guarden datos en un servidor propio. Tratamos datos solo cuando tú nos escribes o te inscribes:"],
+          "lista": [
+            "Boletín: tu correo electrónico, que nos envías por WhatsApp.",
+            "Contacto por WhatsApp o correo: nombre, número de teléfono, correo y el contenido de tu mensaje.",
+            "Socios: nombre, cédula, teléfono, correo y dirección, cuando te haces socio.",
+            "Escuela de fútbol: nombre, fecha de nacimiento y datos de salud básicos (alergias, condición médica relevante) del niño, niña o adolescente, y los datos de contacto de su representante.",
+            "Jugadores: nombre, dorsal, posición, edad y fotografías que se publican en la web y en redes del club.",
+            "Datos técnicos: al visitar la web, nuestro proveedor de alojamiento (Cloudflare) registra de forma automática datos como la dirección IP y el navegador, por seguridad y funcionamiento."
+          ]
+        },
+        {
+          "titulo": "3. Para qué usamos tus datos",
+          "lista": [
+            "Enviarte noticias, avisos de partidos y del boletín, si nos lo pides.",
+            "Responder tus consultas.",
+            "Gestionar socios, cuotas e inscripciones de la escuela de fútbol.",
+            "Organizar entrenamientos y partidos, y cumplir requisitos de la liga barrial.",
+            "Publicar plantillas, resultados, fotos y noticias del club, con la autorización correspondiente.",
+            "Mantener la web segura y funcionando."
+          ],
+          "parrafos": ["No vendemos ni alquilamos datos y no los usamos para publicidad de terceros ni para decisiones automatizadas o perfiles."]
+        },
+        {
+          "titulo": "4. Base legal",
+          "lista": [
+            "Tu consentimiento: boletín, publicación de fotos y videos, datos de salud de la escuela.",
+            "La relación que tienes con el club: socios, jugadores e inscritos en la escuela.",
+            "Obligaciones legales y reglamentos de la liga barrial.",
+            "Interés legítimo del club: seguridad de la web y publicación de resultados deportivos."
+          ],
+          "parrafos": ["Puedes retirar tu consentimiento en cualquier momento, sin que afecte a lo tratado antes de retirarlo."]
+        },
+        {
+          "titulo": "5. Niñas, niños y adolescentes",
+          "parrafos": [
+            "Los datos de menores de edad son una categoría especial de datos y los tratamos con mayor cuidado y siempre pensando en su interés superior.",
+            "Para menores de 15 años necesitamos la autorización expresa de su madre, padre o representante legal. Los adolescentes de 15 a 17 años pueden dar su propio consentimiento, y aun así informaremos a su representante.",
+            "Solo publicamos fotos o videos de menores con autorización firmada, nunca con datos que permitan ubicarlos (dirección, colegio, teléfono) y nunca con fines políticos, religiosos o comerciales. Si eres representante y quieres que retiremos una imagen, escríbenos y la quitaremos."
+          ]
+        },
+        {
+          "titulo": "6. Con quién compartimos los datos",
+          "lista": [
+            "WhatsApp (Meta Platforms) y el proveedor de correo electrónico del club, para comunicarnos contigo.",
+            "Cloudflare, que aloja esta web.",
+            "La liga barrial, cuando es necesario para inscribir jugadores en el campeonato.",
+            "Autoridades, solo cuando la ley lo exige."
+          ],
+          "parrafos": ["Algunos de estos proveedores guardan datos en servidores fuera del Ecuador (por ejemplo, en Estados Unidos o la Unión Europea). Usamos servicios de empresas que aplican medidas de seguridad y cláusulas de protección de datos reconocidas internacionalmente."]
+        },
+        {
+          "titulo": "7. Cuánto tiempo los guardamos",
+          "lista": [
+            "Boletín: hasta que pidas la baja.",
+            "Consultas: el tiempo necesario para responderte y hasta 1 año después.",
+            "Socios y escuela: mientras dure la relación con el club y hasta 3 años después, salvo que una ley exija más tiempo.",
+            "Fotos publicadas: hasta que retires tu autorización.",
+            "Registros técnicos de la web: según la política de Cloudflare."
+          ]
+        },
+        {
+          "titulo": "8. Tus derechos",
+          "parrafos": ["Tienes derecho a información, acceso, rectificación y actualización, eliminación, oposición, portabilidad, suspensión del tratamiento y a no ser objeto de decisiones basadas solo en tratamientos automatizados."],
+          "lista": [
+            "Escribe a {emailDatos} con el asunto «Protección de datos», indicando tu nombre, qué derecho quieres ejercer y adjuntando una copia de tu cédula. Si actúas por un menor de 15 años, indica que eres su representante.",
+            "Es gratuito.",
+            "Te responderemos en un plazo máximo de 15 días. Si falta información, te la pediremos una sola vez."
+          ]
+        },
+        {
+          "titulo": "9. Reclamos",
+          "parrafos": ["Si no estás conforme con nuestra respuesta, puedes presentar un reclamo gratuito ante la Superintendencia de Protección de Datos Personales (SPDP) del Ecuador, en www.spdp.gob.ec."]
+        },
+        {
+          "titulo": "10. Seguridad",
+          "parrafos": ["Guardamos las fichas de socios y de la escuela con acceso limitado a las personas de la directiva que las necesitan. La web funciona con conexión cifrada (HTTPS). Si ocurriera una vulneración de seguridad que afecte a tus datos, lo notificaremos a la SPDP y a las personas afectadas según la ley."]
+        },
+        {
+          "titulo": "11. Cambios en esta política",
+          "parrafos": ["Podemos actualizar esta política. Publicaremos siempre la versión vigente en esta página con su fecha. Última actualización: {actualizado}."]
+        }
+      ]
+    },
+    "aviso-legal": {
+      "titulo": "Aviso legal",
+      "kicker": "Términos de uso",
+      "intro": "Este aviso regula el uso de la web de {club}. Al navegar por ella aceptas estas condiciones.",
+      "secciones": [
+        {
+          "titulo": "1. Titular de la web",
+          "lista": [
+            "Titular: {razonSocial} ({club})",
+            "RUC / registro: {ruc}",
+            "Dirección: {direccion}",
+            "Correo: {email}",
+            "WhatsApp: {whatsapp}"
+          ]
+        },
+        {
+          "titulo": "2. Objeto",
+          "parrafos": ["Esta web es informativa: muestra noticias, partidos, resultados, la plantilla, la escuela de fútbol y las formas de contacto del club. No se venden productos ni se cobran pagos a través de ella."]
+        },
+        {
+          "titulo": "3. Uso correcto",
+          "parrafos": ["Te comprometes a usar la web de forma lícita, sin dañarla, sin intentar acceder a partes no públicas y sin usar sus contenidos para fines contrarios a la ley o a la dignidad de las personas, en especial de los menores de edad."]
+        },
+        {
+          "titulo": "4. Propiedad intelectual",
+          "parrafos": [
+            "El nombre, el escudo, los colores y los textos de {club} pertenecen al club. Las fotografías pertenecen a sus autores y se usan con su autorización. Los logotipos de patrocinadores pertenecen a sus respectivos dueños y se muestran con su permiso.",
+            "Puedes compartir enlaces y noticias citando la fuente. Para cualquier otro uso del escudo, las fotos o los textos pide autorización escrita al club.",
+            "Si crees que algún contenido vulnera tus derechos o tu imagen, escríbenos y lo revisaremos de inmediato."
+          ]
+        },
+        {
+          "titulo": "5. Enlaces externos",
+          "parrafos": ["La web enlaza a WhatsApp, redes sociales y sitios de patrocinadores. Al abrirlos sales de nuestra web y se aplican las condiciones y políticas de privacidad de esos servicios."]
+        },
+        {
+          "titulo": "6. Responsabilidad",
+          "parrafos": ["Procuramos que horarios, resultados y la tabla de posiciones estén al día, pero pueden cambiar. Los datos oficiales son los de la liga barrial. El club no responde por interrupciones técnicas ajenas a su control."]
+        },
+        {
+          "titulo": "7. Ley aplicable",
+          "parrafos": ["Este aviso se rige por las leyes de la República del Ecuador. Cualquier controversia se intentará resolver primero de forma amistosa con el club."]
+        },
+        {
+          "titulo": "8. Diseño y desarrollo",
+          "parrafos": ["Web diseñada y desarrollada por KObalytics. Última actualización: {actualizado}."]
+        }
+      ]
+    },
+    "cookies": {
+      "titulo": "Cookies",
+      "kicker": "Política de cookies",
+      "intro": "Una cookie es un pequeño archivo que algunas webs guardan en tu navegador. Te contamos cómo funciona esta web.",
+      "secciones": [
+        {
+          "titulo": "Esta web no usa cookies",
+          "parrafos": [
+            "La web de {club} no instala cookies ni guarda información en tu navegador: no usamos herramientas de analítica, publicidad ni seguimiento. Por eso no te mostramos un aviso de cookies.",
+            "Las tipografías e imágenes se sirven desde nuestro propio dominio, sin cargar contenido de terceros mientras navegas."
+          ]
+        },
+        {
+          "titulo": "Servicios de terceros",
+          "parrafos": ["Solo si haces clic en un enlace de WhatsApp, Facebook, Instagram, TikTok, YouTube o de un patrocinador sales de esta web. Esos servicios pueden usar sus propias cookies según sus políticas."]
+        },
+        {
+          "titulo": "Si esto cambia",
+          "parrafos": ["Si en el futuro añadimos estadísticas de visitas u otros servicios que usen cookies no necesarias, te pediremos permiso antes con un aviso y actualizaremos esta página. Última actualización: {actualizado}."]
+        }
+      ]
+    }
+  }
+}
