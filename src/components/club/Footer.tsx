@@ -6,6 +6,7 @@ const LINKS = [
   { texto: "Noticias", url: "/noticias" },
   { texto: "Plantilla", url: "/plantilla" },
   { texto: "Calendario y resultados", url: "/calendario" },
+  { texto: "Palmarés", url: "/palmares" },
   { texto: "Escuela de fútbol", url: "/#escuela" },
   { texto: "Hazte socio", url: "/#socios" },
   { texto: "Contacto", url: "/#contacto" },

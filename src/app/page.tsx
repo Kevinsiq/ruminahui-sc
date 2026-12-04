@@ -5,6 +5,7 @@ import { NextMatch } from "@/components/club/NextMatch";
 import { NewsSection } from "@/components/club/News";
 import { StandingsSection } from "@/components/club/Standings";
 import { PlayerSpotlight } from "@/components/club/PlayerSpotlight";
+import { PalmaresSection } from "@/components/club/Palmares";
 import {
   SchoolBanner,
   SchoolSection,
@@ -24,6 +25,7 @@ export default function Home() {
       <SchoolBanner />
       <SchoolSection />
       <HistorySection />
+      <PalmaresSection />
       <PlayerSpotlight jugadores={jugadores} />
       <MemberCards />
       <Sponsors />

@@ -85,6 +85,7 @@ Todos están en `src/data/`.
 | Patrocinadores | `patrocinadores.json` | grupos, nombres, logos y enlaces |
 | Escuela de fútbol | `escuela.json` | texto, foto del banner y categorías con horarios |
 | Tarjetas "Hazte socio" y "Escríbenos" | `socios.json` | título, texto, botón y mensaje de WhatsApp |
+| Palmarés (portada y página /palmares) | `logros.json` | año, torneo, categoría, resultado, tipo (`campeon`, `subcampeon`, `bronce`, `ascenso`, `participacion`), foto de portada y lista de fotos en `public/fotos/palmares/<id>/` |
 | Privacidad, aviso legal, cookies y textos de consentimiento | `legal.json` | datos del responsable (razón social, RUC, representante, dirección), textos de las 3 páginas legales y avisos del boletín y la escuela |
 
 ### `club.json` — campos importantes

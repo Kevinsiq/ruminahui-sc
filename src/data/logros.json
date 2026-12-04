@@ -1,0 +1,105 @@
+[
+  {
+    "id": "mejia-2025",
+    "anio": 2025,
+    "torneo": "Campeonato Liga Cantonal de Mejía",
+    "categoria": "Primera categoría",
+    "resultado": "Participación en primera categoría",
+    "tipo": "participacion",
+    "portada": "/fotos/palmares/mejia-2025/01.jpg",
+    "fotos": [
+      "/fotos/palmares/mejia-2025/01.jpg",
+      "/fotos/palmares/mejia-2025/02.jpg"
+    ]
+  },
+  {
+    "id": "santa-ana-2025",
+    "anio": 2025,
+    "torneo": "Campeonato del Barrio Santa Ana del Pedregal",
+    "categoria": "",
+    "resultado": "Tercer lugar",
+    "tipo": "bronce",
+    "portada": "/fotos/palmares/santa-ana-2025/01.jpg",
+    "fotos": [
+      "/fotos/palmares/santa-ana-2025/01.jpg",
+      "/fotos/palmares/santa-ana-2025/02.jpg"
+    ]
+  },
+  {
+    "id": "mejia-2024",
+    "anio": 2024,
+    "torneo": "Campeonato Liga Cantonal de Mejía",
+    "categoria": "Segunda categoría",
+    "resultado": "Campeón y ascenso a primera categoría",
+    "tipo": "campeon",
+    "ascenso": true,
+    "portada": "/fotos/palmares/mejia-2024/01.jpg",
+    "fotos": [
+      "/fotos/palmares/mejia-2024/01.jpg",
+      "/fotos/palmares/mejia-2024/02.jpg",
+      "/fotos/palmares/mejia-2024/03.jpg",
+      "/fotos/palmares/mejia-2024/04.jpg",
+      "/fotos/palmares/mejia-2024/05.jpg",
+      "/fotos/palmares/mejia-2024/06.jpg",
+      "/fotos/palmares/mejia-2024/07.jpg",
+      "/fotos/palmares/mejia-2024/08.jpg"
+    ]
+  },
+  {
+    "id": "santa-ana-2024",
+    "anio": 2024,
+    "torneo": "Campeonato del Barrio Santa Ana del Pedregal",
+    "categoria": "",
+    "resultado": "Campeón",
+    "tipo": "campeon",
+    "portada": "/fotos/palmares/santa-ana-2024/01.jpg",
+    "fotos": [
+      "/fotos/palmares/santa-ana-2024/01.jpg",
+      "/fotos/palmares/santa-ana-2024/02.jpg",
+      "/fotos/palmares/santa-ana-2024/03.jpg",
+      "/fotos/palmares/santa-ana-2024/04.jpg",
+      "/fotos/palmares/santa-ana-2024/05.jpg",
+      "/fotos/palmares/santa-ana-2024/06.jpg",
+      "/fotos/palmares/santa-ana-2024/07.jpg"
+    ]
+  },
+  {
+    "id": "mejia-2023",
+    "anio": 2023,
+    "torneo": "Campeonato Liga Cantonal de Mejía",
+    "categoria": "Tercera categoría",
+    "resultado": "Ascenso a segunda categoría",
+    "tipo": "ascenso",
+    "ascenso": true,
+    "portada": "/fotos/palmares/mejia-2023/01.jpg",
+    "fotos": [
+      "/fotos/palmares/mejia-2023/01.jpg",
+      "/fotos/palmares/mejia-2023/02.jpg",
+      "/fotos/palmares/mejia-2023/03.jpg",
+      "/fotos/palmares/mejia-2023/04.jpg",
+      "/fotos/palmares/mejia-2023/05.jpg",
+      "/fotos/palmares/mejia-2023/06.jpg",
+      "/fotos/palmares/mejia-2023/07.jpg",
+      "/fotos/palmares/mejia-2023/08.jpg"
+    ]
+  },
+  {
+    "id": "tesalia-2020",
+    "anio": 2020,
+    "torneo": "Campeonato en la Cooperativa Tesalia",
+    "categoria": "",
+    "resultado": "Campeón",
+    "tipo": "campeon",
+    "portada": "/fotos/palmares/tesalia-2020/01.jpg",
+    "fotos": [
+      "/fotos/palmares/tesalia-2020/01.jpg",
+      "/fotos/palmares/tesalia-2020/02.jpg",
+      "/fotos/palmares/tesalia-2020/03.jpg",
+      "/fotos/palmares/tesalia-2020/04.jpg",
+      "/fotos/palmares/tesalia-2020/05.jpg",
+      "/fotos/palmares/tesalia-2020/06.jpg",
+      "/fotos/palmares/tesalia-2020/07.jpg",
+      "/fotos/palmares/tesalia-2020/08.jpg"
+    ]
+  }
+]

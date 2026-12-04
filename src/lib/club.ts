@@ -9,6 +9,7 @@ import patrocinadoresData from "@/data/patrocinadores.json";
 import escuelaData from "@/data/escuela.json";
 import sociosData from "@/data/socios.json";
 import legalData from "@/data/legal.json";
+import logrosData from "@/data/logros.json";
 
 export interface Enlace { texto: string; url: string }
 export interface Club {
@@ -79,6 +80,22 @@ export const noticias = (noticiasData as Noticia[]).slice().sort((a, b) => b.fec
 export const patrocinadores = patrocinadoresData as GrupoPatrocinadores[];
 export const escuela = escuelaData as Escuela;
 export const socios = sociosData as TarjetaSocio[];
+
+/** Palmarés. tipo: "campeon" | "subcampeon" | "bronce" | "ascenso" | "participacion". */
+export interface Logro {
+  id: string;
+  anio: number;
+  torneo: string;
+  categoria?: string;
+  resultado: string;
+  tipo: "campeon" | "subcampeon" | "bronce" | "ascenso" | "participacion";
+  ascenso?: boolean;
+  portada?: string;
+  fotos: string[];
+}
+export const logros = (logrosData as Logro[]).slice().sort((a, b) => b.anio - a.anio);
+export const totalTitulos = logros.filter((l) => l.tipo === "campeon").length;
+export const totalAscensos = logros.filter((l) => l.ascenso || l.tipo === "ascenso").length;
 
 export interface SeccionLegal { titulo: string; parrafos?: string[]; lista?: string[] }
 export interface PaginaLegal { titulo: string; kicker: string; intro: string; secciones: SeccionLegal[] }

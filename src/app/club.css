@@ -711,3 +711,35 @@
   .legal__intro { font-size: 16px; line-height: 26px; }
   .legal__h { font-size: 18px; line-height: 26px; }
 }
+
+/* ---------- Palmarés ---------- */
+.palmares { background: var(--gris); }
+.palmares__stats { display: flex; flex-wrap: wrap; gap: 14px 48px; margin: 0 0 32px; }
+.palmares__stats p { margin: 0; font-size: 14px; font-weight: 700; text-transform: uppercase; color: var(--texto-suave); }
+.palmares__stats strong { display: block; font-size: 56px; line-height: 60px; font-weight: 800; color: var(--rojo); }
+.palmares__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.logro { display: flex; flex-direction: column; background: var(--blanco); border-radius: 8px; overflow: hidden; color: var(--marino); text-decoration: none; box-shadow: 0 2px 10px rgba(12, 31, 66, 0.06); transition: box-shadow 0.25s var(--ease), transform 0.25s var(--ease); }
+a.logro:hover { box-shadow: 0 10px 26px rgba(12, 31, 66, 0.14); transform: translateY(-4px); }
+.logro__img { position: relative; aspect-ratio: 16 / 10; }
+.logro__anio { position: absolute; left: 18px; bottom: 10px; z-index: 1; font-size: 48px; line-height: 1; font-weight: 800; color: var(--blanco); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35); }
+.logro__body { padding: 18px 20px 22px; }
+.logro__badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; background: var(--gris); color: var(--marino); }
+.logro__badge svg { width: 15px; height: 15px; }
+.logro__badge--campeon { background: #fff3c4; color: #7a5600; }
+.logro__badge--ascenso { background: #e3f6ea; color: #13663a; }
+.logro__badge--bronce, .logro__badge--subcampeon { background: #f6e7dc; color: #7c4420; }
+.logro__torneo { margin: 12px 0 0; font-size: 18px; line-height: 24px; font-weight: 700; }
+.logro__cat { margin: 4px 0 0; font-size: 14px; color: var(--texto-suave); }
+.palmares-item { scroll-margin-top: 120px; border-bottom: 1px solid var(--gris-linea); }
+.palmares-item__head { max-width: 520px; margin-bottom: 28px; }
+.galeria { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.galeria__item { display: block; aspect-ratio: 1; border-radius: 6px; overflow: hidden; }
+.galeria__vacia { margin: 0; color: var(--texto-suave); font-size: 15px; }
+@media (max-width: 1023px) {
+  .palmares__grid { display: flex; }
+  .palmares__grid > .logro { width: 300px; }
+  .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .palmares__stats strong { font-size: 40px; line-height: 44px; }
+}
