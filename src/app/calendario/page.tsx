@@ -8,7 +8,7 @@ import { TeamBadge } from "@/components/club/TeamBadge";
 
 export const metadata: Metadata = {
   title: "Calendario y resultados",
-  description: "Próximos partidos, resultados y clasificación de la liga barrial del Rumiñahui S.C.",
+  description: "Próximos partidos, resultados y clasificación de la Liga Cantonal de Mejía del Rumiñahui S.C.",
 };
 
 function resultadoClub(p: Partido) {

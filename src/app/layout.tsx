@@ -19,13 +19,13 @@ const title = `${club.nombre} | Club de fútbol del barrio ${club.barrio}`;
 export const metadata: Metadata = {
   metadataBase: new URL("https://ruminahui-sc.pages.dev"),
   title: { default: title, template: `%s | ${club.nombre}` },
-  description: `${club.descripcion} Partidos, resultados, plantilla, clasificación de la liga barrial, escuela de fútbol y noticias.`,
+  description: `${club.descripcion} Partidos, resultados, plantilla, clasificación de la Liga Cantonal de Mejía, escuela de fútbol y noticias.`,
   applicationName: club.nombre,
   ...(club.credito && {
     authors: [{ name: club.credito.nombre, url: club.credito.url || undefined }],
     creator: club.credito.nombre,
   }),
-  keywords: ["Rumiñahui S.C.", "El Pedregal", "fútbol barrial", "Ecuador", "liga barrial", "escuela de fútbol"],
+  keywords: ["Rumiñahui S.C.", "El Pedregal", "fútbol barrial", "Ecuador", "Liga Cantonal de Mejía", "Mejía", "escuela de fútbol"],
   openGraph: {
     type: "website",
     locale: "es_EC",

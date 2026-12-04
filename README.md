@@ -17,7 +17,7 @@ Desarrollada por **KObalytics**.
 |---|---|
 | `/` | Portada: slider, tira de partidos, próximo partido con cuenta regresiva, noticias, clasificación, escuela de fútbol, historia, jugador destacado, socios, patrocinadores, boletín y contacto |
 | `/plantilla` | Jugadores agrupados por posición |
-| `/calendario` | Próximo partido, próximos partidos, resultados y tabla de la liga barrial |
+| `/calendario` | Próximo partido, próximos partidos, resultados y tabla de la Liga Cantonal de Mejía |
 | `/noticias` | Todas las noticias; cada una tiene su página en `/noticias/<slug>` |
 
 ## Cómo editar el contenido
@@ -46,7 +46,7 @@ Cada slide: `titulo`, `texto`, `imagen` (ruta en `public/`, ej. `/fotos/hero-1.j
 - Partido **jugado**: pon los goles (ej. `3` y `1`) y pasa a “Resultados”.
 - Escribe el nombre del club exactamente `Rumiñahui S.C.` para que salga el escudo. Los rivales salen con un círculo y sus iniciales.
 
-### `src/data/tabla.json` — clasificación de la liga barrial
+### `src/data/tabla.json` — clasificación de la Liga Cantonal de Mejía
 `liga`, `temporada`, `actualizado` (fecha `AAAA-MM-DD`) y `equipos` con `pj`, `pg`, `pe`, `pp`, `gf` y `gc`. **Los puntos, la diferencia de goles y el orden se calculan solos.**
 
 ### `src/data/jugadores.json` — plantilla

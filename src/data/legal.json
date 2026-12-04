@@ -51,7 +51,7 @@
             "Enviarte noticias, avisos de partidos y del boletín, si nos lo pides.",
             "Responder tus consultas.",
             "Gestionar socios, cuotas e inscripciones de la escuela de fútbol.",
-            "Organizar entrenamientos y partidos, y cumplir requisitos de la liga barrial.",
+            "Organizar entrenamientos y partidos, y cumplir requisitos de la Liga Cantonal de Mejía.",
             "Publicar plantillas, resultados, fotos y noticias del club, con la autorización correspondiente.",
             "Mantener la web segura y funcionando."
           ],
@@ -62,7 +62,7 @@
           "lista": [
             "Tu consentimiento: boletín, publicación de fotos y videos, datos de salud de la escuela.",
             "La relación que tienes con el club: socios, jugadores e inscritos en la escuela.",
-            "Obligaciones legales y reglamentos de la liga barrial.",
+            "Obligaciones legales y reglamentos de la Liga Cantonal de Mejía.",
             "Interés legítimo del club: seguridad de la web y publicación de resultados deportivos."
           ],
           "parrafos": ["Puedes retirar tu consentimiento en cualquier momento, sin que afecte a lo tratado antes de retirarlo."]
@@ -80,7 +80,7 @@
           "lista": [
             "WhatsApp (Meta Platforms) y el proveedor de correo electrónico del club, para comunicarnos contigo.",
             "Cloudflare, que aloja esta web.",
-            "La liga barrial, cuando es necesario para inscribir jugadores en el campeonato.",
+            "La Liga Cantonal de Mejía, cuando es necesario para inscribir jugadores en el campeonato.",
             "Autoridades, solo cuando la ley lo exige."
           ],
           "parrafos": ["Algunos de estos proveedores guardan datos en servidores fuera del Ecuador (por ejemplo, en Estados Unidos o la Unión Europea). Usamos servicios de empresas que aplican medidas de seguridad y cláusulas de protección de datos reconocidas internacionalmente."]
@@ -155,7 +155,7 @@
         },
         {
           "titulo": "6. Responsabilidad",
-          "parrafos": ["Procuramos que horarios, resultados y la tabla de posiciones estén al día, pero pueden cambiar. Los datos oficiales son los de la liga barrial. El club no responde por interrupciones técnicas ajenas a su control."]
+          "parrafos": ["Procuramos que horarios, resultados y la tabla de posiciones estén al día, pero pueden cambiar. Los datos oficiales son los de la Liga Cantonal de Mejía. El club no responde por interrupciones técnicas ajenas a su control."]
         },
         {
           "titulo": "7. Ley aplicable",
