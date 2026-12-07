@@ -43,7 +43,7 @@ Revisión hecha el 2 de diciembre de 2026 para la web https://ruminahui-sc.pages
 
 - [x] Razón social y representante legal cargados en `legal.json` (Club Deportivo Especializado Formativo «Rumiñahui Sporting Club», presidente César Quiña).
 - [ ] **Falta en `legal.json → responsable`:** RUC o número de acuerdo ministerial y la dirección exacta de la sede o cancha. Salen resaltados en amarillo.
-- [x] WhatsApp real del club: 098 654 4622 (delegado César Quiña).
+- [x] WhatsApp de contacto del club: 098 409 1308.
 - [x] Correo del club: `contacto@ruminahuisc.com` (web y solicitudes de datos), que reenvía a `ruminahuisportingclub@gmail.com` (Cloudflare Email Routing). Alguien de la directiva debe revisar ese Gmail.
 - [x] Plantilla real 2026 cargada en `jugadores.json`: solo nombre, apellido, dorsal y puesto. **No se publican** cédulas, fechas de nacimiento, edades, correos ni direcciones de la nómina.
 - [ ] **Autorización de cada jugador** para aparecer en la web. En el caso de Andy Chafla (15 años) firma él y conviene que también firme su representante.

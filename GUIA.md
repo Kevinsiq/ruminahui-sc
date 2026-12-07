@@ -45,7 +45,7 @@ Tú editas en GitHub  ──►  GitHub guarda el cambio  ──►  Cloudflare 
 
 La web se publicó con **datos de ejemplo**. Antes de compartirla, cambia esto:
 
-- [x] **Número de WhatsApp** en `src/data/club.json`: `593986544622` (código de país 593 sin el 0 inicial).
+- [x] **Número de WhatsApp** en `src/data/club.json`: `593984091308` (código de país 593 sin el 0 inicial).
 - [ ] **Correo, dirección y horario** en `src/data/club.json`.
 - [ ] **Redes sociales** en `src/data/club.json`. Pon los enlaces reales y borra las que no tengan.
 - [ ] **Jugadores** en `src/data/jugadores.json`.
