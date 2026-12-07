@@ -13,7 +13,12 @@ export default function NoticiasPage() {
   return (
     <>
       <PageHero kicker="Actualidad" title="Noticias" />
-      <section className="section news">
+      {!first && (
+        <section className="section">
+          <p className="vacio">Pronto publicaremos las noticias del club.</p>
+        </section>
+      )}
+      {first && <section className="section news">
         {first && (
           <div className="news__lead">
             <NewsCard n={first} big />
@@ -22,7 +27,7 @@ export default function NoticiasPage() {
         <div className="news__all">
           {rest.map((n) => <NewsCard key={n.slug} n={n} />)}
         </div>
-      </section>
+      </section>}
     </>
   );
 }

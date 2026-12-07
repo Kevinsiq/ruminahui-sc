@@ -1,0 +1,18 @@
+[
+  {
+    "grupo": "Principales",
+    "items": [
+      { "nombre": "Ferretería El Pedregal", "logo": "", "url": "" },
+      { "nombre": "Panadería La Esquina", "logo": "", "url": "" }
+    ]
+  },
+  {
+    "grupo": "Colaboradores",
+    "items": [
+      { "nombre": "Tienda Doña Rosa", "logo": "", "url": "" },
+      { "nombre": "Taller Mecánico Andes", "logo": "", "url": "" },
+      { "nombre": "Farmacia del Barrio", "logo": "", "url": "" },
+      { "nombre": "Comedor Mamá Lucha", "logo": "", "url": "" }
+    ]
+  }
+]

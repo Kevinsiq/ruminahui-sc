@@ -1,26 +1,23 @@
 [
   {
     "titulo": "Garra de guerrero desde 1989",
-    "texto": "El Rumiñahui S.C. es el club del barrio El Pedregal. Ven a la cancha y alienta con nosotros.",
+    "texto": "Club de fútbol del barrio El Pedregal, en Machachi. Filial de la Liga Deportiva Cantonal de Mejía.",
     "imagen": "/fotos/hero-1.jpg",
     "botones": [
-      { "texto": "Próximo partido", "url": "/#proximo-partido" },
-      { "texto": "Plantilla", "url": "/plantilla" }
+      { "texto": "Plantilla", "url": "/plantilla" },
+      { "texto": "Palmarés", "url": "/palmares" }
     ]
   },
   {
-    "titulo": "Abiertas las inscripciones de la escuela de fútbol",
-    "texto": "Categorías para niñas y niños de 6 a 16 años. Entrenamientos en la cancha del barrio.",
+    "titulo": "Campeones 2024 y ascenso a primera",
+    "texto": "Campeones de segunda categoría de la Liga Cantonal de Mejía 2024. En 2025 jugamos en primera.",
     "imagen": "/fotos/hero-2.jpg",
-    "botones": [{ "texto": "Toda la información", "url": "/#escuela" }]
+    "botones": [{ "texto": "Ver fotos", "url": "/palmares#mejia-2024" }]
   },
   {
-    "titulo": "Triunfo en casa ante Juventud Pedregal",
-    "texto": "El equipo ganó 3-1 y se mantiene en la parte alta de la tabla de la Liga Cantonal de Mejía.",
+    "titulo": "Plantilla 2026",
+    "texto": "Conoce a los jugadores que defienden los colores del club esta temporada.",
     "imagen": "/fotos/hero-3.jpg",
-    "botones": [
-      { "texto": "Crónica", "url": "/noticias/triunfo-en-casa" },
-      { "texto": "Resultados", "url": "/calendario" }
-    ]
+    "botones": [{ "texto": "Ver plantilla", "url": "/plantilla" }]
   }
 ]

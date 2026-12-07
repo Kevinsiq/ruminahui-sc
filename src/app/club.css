@@ -743,3 +743,6 @@ a.logro:hover { box-shadow: 0 10px 26px rgba(12, 31, 66, 0.14); transform: trans
 @media (max-width: 767px) {
   .palmares__stats strong { font-size: 40px; line-height: 44px; }
 }
+
+/* ---------- Secciones sin datos ---------- */
+.vacio { margin: 0; max-width: 640px; font-size: 18px; line-height: 28px; color: var(--texto-suave); }

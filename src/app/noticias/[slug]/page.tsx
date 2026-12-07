@@ -7,14 +7,18 @@ import { NewsCard } from "@/components/club/News";
 
 export const dynamicParams = false;
 
+// Con output: "export" Next exige al menos una página. Si aún no hay noticias,
+// se genera solo /noticias/proximamente con un aviso.
+const SIN_NOTICIAS = "proximamente";
+
 export function generateStaticParams() {
-  return noticias.map((n) => ({ slug: n.slug }));
+  return noticias.length ? noticias.map((n) => ({ slug: n.slug })) : [{ slug: SIN_NOTICIAS }];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const n = noticias.find((x) => x.slug === slug);
-  if (!n) return {};
+  if (!n) return { title: "Noticias", robots: { index: false } };
   return {
     title: n.titulo,
     description: n.resumen,
@@ -25,6 +29,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function NoticiaPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const n = noticias.find((x) => x.slug === slug);
+  if (!n && slug === SIN_NOTICIAS) {
+    return (
+      <section className="section">
+        <p className="vacio">Pronto publicaremos las noticias del club.</p>
+        <p><Link href="/" className="btn-pill">Volver al inicio</Link></p>
+      </section>
+    );
+  }
   if (!n) notFound();
   const otras = noticias.filter((x) => x.slug !== slug).slice(0, 3);
   return (

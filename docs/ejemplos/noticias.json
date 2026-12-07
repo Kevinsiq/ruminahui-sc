@@ -1,0 +1,51 @@
+[
+  {
+    "slug": "triunfo-en-casa",
+    "titulo": "Triunfo en casa ante Juventud Pedregal (3-1)",
+    "categoria": "Primer equipo",
+    "fecha": "2026-11-29",
+    "resumen": "Con una gran actuación colectiva, el equipo sumó tres puntos clave en la fecha 11 de la Liga Cantonal de Mejía.",
+    "imagen": "/fotos/noticia-1.jpg",
+    "cuerpo": [
+      "El Rumiñahui S.C. venció 3-1 a Juventud Pedregal en la cancha del barrio, ante una hinchada que llenó los graderíos.",
+      "El equipo abrió el marcador en el primer tiempo y, tras el empate visitante, sumó dos goles más para sellar la victoria.",
+      "Con este resultado el equipo se mantiene segundo en la tabla, a un punto del líder."
+    ]
+  },
+  {
+    "slug": "inscripciones-escuela",
+    "titulo": "Abiertas las inscripciones de la escuela de fútbol",
+    "categoria": "Escuela",
+    "fecha": "2026-11-25",
+    "resumen": "Niñas y niños de 6 a 16 años pueden sumarse a las categorías formativas del club.",
+    "imagen": "/fotos/noticia-2.jpg",
+    "cuerpo": [
+      "La escuela de fútbol del Rumiñahui S.C. abre sus inscripciones para la nueva temporada.",
+      "Los entrenamientos son en la cancha de El Pedregal. Escríbenos por WhatsApp para reservar un cupo."
+    ]
+  },
+  {
+    "slug": "pase-a-semifinales",
+    "titulo": "Un paso más: estamos en semifinales de la Copa del barrio",
+    "categoria": "Copa",
+    "fecha": "2026-11-22",
+    "resumen": "Victoria 0-2 en la cancha de Estrella del Sur para avanzar a la siguiente ronda.",
+    "imagen": "/fotos/noticia-3.jpg",
+    "cuerpo": [
+      "El equipo jugó un partido serio y se impuso 0-2 para clasificar a las semifinales.",
+      "La semifinal será el 13 de diciembre ante Club Cóndores."
+    ]
+  },
+  {
+    "slug": "minga-cancha",
+    "titulo": "Minga para arreglar la cancha del barrio",
+    "categoria": "Barrio",
+    "fecha": "2026-11-15",
+    "resumen": "Socios, jugadores y vecinos se unieron para pintar las líneas y arreglar los arcos.",
+    "imagen": "/fotos/noticia-4.jpg",
+    "cuerpo": [
+      "Gracias a todos los vecinos que participaron en la minga del sábado.",
+      "La cancha quedó lista para los partidos de diciembre."
+    ]
+  }
+]

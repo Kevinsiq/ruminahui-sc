@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { partidos, proximos, resultados, tabla, fechaPartido, fechaLarga, esClub, jugado, type Partido } from "@/lib/club";
+import { partidos, proximos, resultados, tabla, fechaPartido, fechaLarga, esClub, jugado, hayPartidos, hayTabla, type Partido } from "@/lib/club";
 import { PageHero } from "@/components/club/Sections";
 import { MatchStrip } from "@/components/club/MatchStrip";
 import { Countdown } from "@/components/club/NextMatch";
@@ -44,7 +44,12 @@ export default function CalendarioPage() {
   return (
     <>
       <PageHero kicker={tabla.liga} title="Calendario" />
-      <MatchStrip partidos={partidos} />
+      {!hayPartidos && !hayTabla && (
+        <section className="section">
+          <p className="vacio">Pronto publicaremos el calendario, los resultados y la tabla de la temporada {tabla.temporada}.</p>
+        </section>
+      )}
+      {hayPartidos && <MatchStrip partidos={partidos} />}
 
       {next && (
         <section className="section cal-next">
@@ -56,23 +61,27 @@ export default function CalendarioPage() {
         </section>
       )}
 
-      <section className="section cal-list">
-        <h2 className="sec-title">Próximos partidos</h2>
-        {proximos.length ? proximos.map((p) => <MatchRow key={p.fecha + p.local} p={p} />) : <p>No hay partidos programados.</p>}
-      </section>
+      {hayPartidos && (
+        <section className="section cal-list">
+          <h2 className="sec-title">Próximos partidos</h2>
+          {proximos.length ? proximos.map((p) => <MatchRow key={p.fecha + p.local} p={p} />) : <p>No hay partidos programados.</p>}
+        </section>
+      )}
 
-      <section className="section cal-list">
-        <h2 className="sec-title">Resultados</h2>
-        {resultados.map((p) => <MatchRow key={p.fecha + p.local} p={p} />)}
-      </section>
+      {resultados.length > 0 && (
+        <section className="section cal-list">
+          <h2 className="sec-title">Resultados</h2>
+          {resultados.map((p) => <MatchRow key={p.fecha + p.local} p={p} />)}
+        </section>
+      )}
 
-      <section className="section" id="clasificacion">
+      {hayTabla && <section className="section" id="clasificacion">
         <div className="sec-head">
           <h2 className="sec-title">Clasificación</h2>
           <p className="cal-upd">Actualizado el {fechaLarga(tabla.actualizado)}</p>
         </div>
         <StandingsTable light />
-      </section>
+      </section>}
     </>
   );
 }

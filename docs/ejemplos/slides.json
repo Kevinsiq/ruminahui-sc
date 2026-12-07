@@ -1,0 +1,26 @@
+[
+  {
+    "titulo": "Garra de guerrero desde 1989",
+    "texto": "El Rumiñahui S.C. es el club del barrio El Pedregal. Ven a la cancha y alienta con nosotros.",
+    "imagen": "/fotos/hero-1.jpg",
+    "botones": [
+      { "texto": "Próximo partido", "url": "/#proximo-partido" },
+      { "texto": "Plantilla", "url": "/plantilla" }
+    ]
+  },
+  {
+    "titulo": "Abiertas las inscripciones de la escuela de fútbol",
+    "texto": "Categorías para niñas y niños de 6 a 16 años. Entrenamientos en la cancha del barrio.",
+    "imagen": "/fotos/hero-2.jpg",
+    "botones": [{ "texto": "Toda la información", "url": "/#escuela" }]
+  },
+  {
+    "titulo": "Triunfo en casa ante Juventud Pedregal",
+    "texto": "El equipo ganó 3-1 y se mantiene en la parte alta de la tabla de la Liga Cantonal de Mejía.",
+    "imagen": "/fotos/hero-3.jpg",
+    "botones": [
+      { "texto": "Crónica", "url": "/noticias/triunfo-en-casa" },
+      { "texto": "Resultados", "url": "/calendario" }
+    ]
+  }
+]

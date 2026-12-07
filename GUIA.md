@@ -109,6 +109,11 @@ Todos están en `src/data/`.
 
 ---
 
+> **Secciones que se encienden solas.** Partidos, clasificación, noticias, patrocinadores y escuela de fútbol
+> están vacíos a propósito para no mostrar datos inventados. En cuanto pongas datos reales en su JSON, la sección
+> aparece sola en la portada, en el menú y en el pie. El formato de cada archivo está en `docs/ejemplos/`.
+> Lo mismo pasa con las redes sociales (`redes` en `club.json`) y el horario (`horario`).
+
 ## 5. Tareas del día a día
 
 ### Cargar el resultado de un partido

@@ -4,7 +4,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X, MessageCircle } from "lucide-react";
-import { club, waLink } from "@/lib/club";
+import { club, enlaceActivo, enlacesActivos, waLink } from "@/lib/club";
+
+const MENU = enlacesActivos(club.menu);
+const DESPLEGABLE = club.menuDesplegable
+  .map((g) => ({ ...g, enlaces: enlacesActivos(g.enlaces) }))
+  .filter((g) => g.enlaces.length > 0);
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -36,7 +41,11 @@ export function Header() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       {/* Top bar (32px, azul marino) */}
       <div className="topbar wrap">
-        <Link href="/#escuela" className="topbar__left link">Escuela de fútbol</Link>
+        {enlaceActivo("/#escuela") ? (
+          <Link href="/#escuela" className="topbar__left link">Escuela de fútbol</Link>
+        ) : (
+          <Link href="/palmares" className="topbar__left link">Palmarés</Link>
+        )}
         <nav className="topbar__right" aria-label="Redes sociales">
           {club.redes.map((r, i) => (
             <span key={r.nombre}>
@@ -44,7 +53,7 @@ export function Header() {
               <a href={r.url} target="_blank" rel="noopener noreferrer" className="link">{r.nombre}</a>
             </span>
           ))}
-          <span className="topbar__sep">|</span>
+          {club.redes.length > 0 && <span className="topbar__sep">|</span>}
           <a href={waLink()} target="_blank" rel="noopener noreferrer" className="link">WhatsApp</a>
         </nav>
       </div>
@@ -62,7 +71,7 @@ export function Header() {
             {open ? <X strokeWidth={1.5} /> : <Menu strokeWidth={1.5} />}
           </button>
           <nav className="menubar__links" aria-label="Principal">
-            {club.menu.map((m) => (
+            {MENU.map((m) => (
               <Link key={m.url} href={m.url} className={`menubar__link${pathname === m.url ? " is-active" : ""}`}>
                 {m.texto}
               </Link>
@@ -89,12 +98,12 @@ export function Header() {
           <div className="menu-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />
           <div className="menu-panel wrap" role="dialog" aria-label="Menú">
             <nav className="menu-panel__mobile" aria-label="Secciones">
-              {club.menu.map((m) => (
+              {MENU.map((m) => (
                 <Link key={m.url} href={m.url} onClick={() => setOpen(false)}>{m.texto}</Link>
               ))}
             </nav>
             <div className="menu-panel__cards">
-              {club.menuDesplegable.map((g, i) => (
+              {DESPLEGABLE.map((g, i) => (
                 <div key={g.titulo} className="menu-card" style={{ animationDelay: `${i * 60}ms` }}>
                   <p className="menu-card__title">{g.titulo}</p>
                   <ul>

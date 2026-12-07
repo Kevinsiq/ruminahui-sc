@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Slide } from "@/lib/club";
+import { enlacesActivos, type Slide } from "@/lib/club";
 
 const INTERVAL = 6000;
 
@@ -51,7 +51,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
               <h2 className="hero__title">{s.titulo}</h2>
               <p className="hero__text">{s.texto}</p>
               <div className="hero__btns">
-                {s.botones.map((b) => (
+                {enlacesActivos(s.botones).map((b) => (
                   <Link key={b.url + b.texto} href={b.url} className="btn-hero" tabIndex={k === i ? 0 : -1}>
                     {b.texto}
                   </Link>

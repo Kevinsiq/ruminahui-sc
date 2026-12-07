@@ -1,0 +1,15 @@
+{
+  "liga": "Liga Cantonal de Mejía",
+  "temporada": "2026",
+  "actualizado": "2026-11-29",
+  "equipos": [
+    { "equipo": "Unión Vecinal", "pj": 11, "pg": 8, "pe": 2, "pp": 1, "gf": 24, "gc": 9 },
+    { "equipo": "Rumiñahui S.C.", "pj": 11, "pg": 7, "pe": 3, "pp": 1, "gf": 22, "gc": 8 },
+    { "equipo": "Atlético La Loma", "pj": 11, "pg": 6, "pe": 3, "pp": 2, "gf": 18, "gc": 11 },
+    { "equipo": "Deportivo Los Andes", "pj": 11, "pg": 5, "pe": 3, "pp": 3, "gf": 16, "gc": 13 },
+    { "equipo": "Club Cóndores", "pj": 11, "pg": 4, "pe": 4, "pp": 3, "gf": 15, "gc": 14 },
+    { "equipo": "Juventud Pedregal", "pj": 11, "pg": 3, "pe": 3, "pp": 5, "gf": 12, "gc": 17 },
+    { "equipo": "Estrella del Sur", "pj": 11, "pg": 2, "pe": 3, "pp": 6, "gf": 10, "gc": 19 },
+    { "equipo": "Deportivo San Juan", "pj": 11, "pg": 1, "pe": 1, "pp": 9, "gf": 7, "gc": 33 }
+  ]
+}

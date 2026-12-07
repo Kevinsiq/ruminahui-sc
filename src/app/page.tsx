@@ -1,4 +1,4 @@
-import { slides, partidos, proximos, noticias, jugadores } from "@/lib/club";
+import { slides, partidos, proximos, noticias, jugadores, hayPartidos, hayTabla, hayEscuela, hayPatrocinadores } from "@/lib/club";
 import { HeroSlider } from "@/components/club/HeroSlider";
 import { MatchStrip } from "@/components/club/MatchStrip";
 import { NextMatch } from "@/components/club/NextMatch";
@@ -18,17 +18,17 @@ export default function Home() {
   return (
     <>
       <HeroSlider slides={slides} />
-      <MatchStrip partidos={partidos} />
-      <NextMatch proximos={proximos} />
+      {hayPartidos && <MatchStrip partidos={partidos} />}
+      {proximos.length > 0 && <NextMatch proximos={proximos} />}
       <NewsSection noticias={noticias} />
-      <StandingsSection />
-      <SchoolBanner />
-      <SchoolSection />
+      {hayTabla && <StandingsSection />}
+      {hayEscuela && <SchoolBanner />}
+      {hayEscuela && <SchoolSection />}
       <HistorySection />
       <PalmaresSection />
       <PlayerSpotlight jugadores={jugadores} />
       <MemberCards />
-      <Sponsors />
+      {hayPatrocinadores && <Sponsors />}
     </>
   );
 }

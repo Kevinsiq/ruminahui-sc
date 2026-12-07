@@ -59,7 +59,7 @@ export function HistorySection() {
         {club.historia.texto} <span className="hl">{club.historia.resaltado}</span>.
       </Reveal>
       <div className="history__btn">
-        <Link href="/noticias" className="btn-pill">{club.historia.boton}</Link>
+        <Link href="/palmares" className="btn-pill">{club.historia.boton}</Link>
       </div>
     </section>
   );

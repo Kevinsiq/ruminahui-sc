@@ -188,3 +188,23 @@ export function tablaOrdenada() {
     .map((e) => ({ ...e, pts: e.pg * 3 + e.pe, dg: e.gf - e.gc }))
     .sort((a, b) => b.pts - a.pts || b.dg - a.dg || b.gf - a.gf);
 }
+
+// ---- Secciones que aparecen solo si tienen datos reales ----
+export const hayPartidos = partidos.length > 0;
+export const hayTabla = tabla.equipos.length > 0;
+export const hayNoticias = noticias.length > 0;
+export const hayEscuela = escuela.categorias.length > 0;
+export const hayPatrocinadores = patrocinadores.some((g) => g.items.length > 0);
+
+/** false si el enlace lleva a una sección que hoy no tiene datos (así no hay enlaces a páginas vacías). */
+export function enlaceActivo(url: string) {
+  const u = url.replace(/(?<=.)\/(?=#|$)/, ""); // "/noticias/" → "/noticias", "/#escuela" se queda igual
+  if (u.startsWith("/noticias")) return hayNoticias;
+  if (u === "/calendario#clasificacion" || u === "/#clasificacion") return hayTabla;
+  if (u.startsWith("/calendario")) return hayPartidos || hayTabla;
+  if (u === "/#proximo-partido") return proximos.length > 0;
+  if (u === "/#escuela") return hayEscuela;
+  if (u === "/#patrocinadores") return hayPatrocinadores;
+  return true;
+}
+export const enlacesActivos = <T extends { url: string }>(lista: T[]) => lista.filter((e) => enlaceActivo(e.url));

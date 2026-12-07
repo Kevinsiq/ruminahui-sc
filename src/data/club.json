@@ -24,17 +24,13 @@
     "email": "ruminahuisportingclub@gmail.com",
     "direccion": "Cancha del barrio El Pedregal",
     "ciudad": "Machachi, cantón Mejía, Pichincha",
-    "horario": "Entrenamientos martes y jueves 18:00 · Partidos los domingos"
+    "horario": ""
   },
-  "redes": [
-    { "nombre": "Facebook", "url": "https://facebook.com/" },
-    { "nombre": "Instagram", "url": "https://instagram.com/" },
-    { "nombre": "TikTok", "url": "https://tiktok.com/" },
-    { "nombre": "YouTube", "url": "https://youtube.com/" }
-  ],
+  "redes": [],
   "menu": [
-    { "texto": "Noticias", "url": "/noticias" },
     { "texto": "Plantilla", "url": "/plantilla" },
+    { "texto": "Palmarés", "url": "/palmares" },
+    { "texto": "Noticias", "url": "/noticias" },
     { "texto": "Calendario", "url": "/calendario" },
     { "texto": "Escuela", "url": "/#escuela" },
     { "texto": "Contacto", "url": "/#contacto" }

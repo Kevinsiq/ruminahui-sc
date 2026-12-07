@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { club, legal, waLink } from "@/lib/club";
+import { club, enlacesActivos, legal, waLink } from "@/lib/club";
 import { Newsletter } from "./Newsletter";
 
-const LINKS = [
+const TODOS = [
   { texto: "Noticias", url: "/noticias" },
   { texto: "Plantilla", url: "/plantilla" },
   { texto: "Calendario y resultados", url: "/calendario" },
@@ -11,6 +11,8 @@ const LINKS = [
   { texto: "Hazte socio", url: "/#socios" },
   { texto: "Contacto", url: "/#contacto" },
 ];
+
+const LINKS = enlacesActivos(TODOS);
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -43,17 +45,17 @@ export function Footer() {
             <a href={waLink()} target="_blank" rel="noopener noreferrer" className="link">
               WhatsApp {club.contacto.whatsappTexto}
             </a><br />
-            <a href={`mailto:${club.contacto.email}`} className="link">{club.contacto.email}</a><br />
-            {club.contacto.horario}
+            <a href={`mailto:${club.contacto.email}`} className="link">{club.contacto.email}</a>
+            {club.contacto.horario && <><br />{club.contacto.horario}</>}
           </p>
-          <p className="footer__social">
+          {club.redes.length > 0 && <p className="footer__social">
             {club.redes.map((r, i) => (
               <span key={r.nombre}>
                 {i > 0 && <span className="footer__sep">|</span>}
                 <a href={r.url} target="_blank" rel="noopener noreferrer" className="link">{r.nombre}</a>
               </span>
             ))}
-          </p>
+          </p>}
         </div>
       </div>
 

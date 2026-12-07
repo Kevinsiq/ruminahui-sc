@@ -1,12 +1,6 @@
 {
   "titulo": "Escuela de fútbol",
   "texto": "Formamos a las niñas y niños del barrio con valores, disciplina y garra de guerrero.",
-  "imagen": "/fotos/escuela-1.jpg",
-  "categorias": [
-    { "nombre": "Sub-8", "edades": "6 a 7 años", "horario": "Sábados 08:00 – 09:30" },
-    { "nombre": "Sub-10", "edades": "8 a 9 años", "horario": "Sábados 09:30 – 11:00" },
-    { "nombre": "Sub-12", "edades": "10 a 11 años", "horario": "Martes y jueves 16:00 – 17:30" },
-    { "nombre": "Sub-14", "edades": "12 a 13 años", "horario": "Martes y jueves 17:30 – 19:00" },
-    { "nombre": "Sub-16", "edades": "14 a 15 años", "horario": "Lunes y miércoles 17:30 – 19:00" }
-  ]
+  "imagen": "",
+  "categorias": []
 }
