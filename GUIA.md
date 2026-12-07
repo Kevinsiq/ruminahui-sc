@@ -1,7 +1,7 @@
 # Guía de la web de Rumiñahui S.C.
 
 Manual para mantener la web **https://ruminahuisc.com/** sin depender de nadie.
-Elaborada por **KObalytics**.
+Elaborada por **Kobalytics**.
 
 ---
 
@@ -37,7 +37,7 @@ Tú editas en GitHub  ──►  GitHub guarda el cambio  ──►  Cloudflare 
 - **El contenido** (partidos, jugadores, noticias…) está en archivos `.json` dentro de la carpeta `src/data/`. Son archivos de texto con un formato simple.
 - **El diseño** (cómo se ve) está en el código. Para el día a día no hace falta tocarlo.
 
-> Regla de oro: **contenido = JSON** (lo editas tú) · **estructura = código** (con cuidado, o pídelo a KObalytics).
+> Regla de oro: **contenido = JSON** (lo editas tú) · **estructura = código** (con cuidado, o pídelo a Kobalytics).
 
 ---
 
@@ -106,7 +106,7 @@ Todos están en `src/data/`.
 - `mensajeWhatsapp`: el mensaje que se escribe solo cuando alguien pulsa el botón de WhatsApp.
 - `historia.texto` y `historia.resaltado`: el texto grande de la portada. `resaltado` es la frase que sale con fondo rojo.
 - `menu`: los enlaces de la barra roja. `menuDesplegable`: las tarjetas que se abren con el botón ☰.
-- `credito`: el texto "Diseño y desarrollo web: KObalytics" del pie de página. Si pones una dirección en `url` (por ejemplo `"https://kobalytics.com"`), el nombre se vuelve un enlace.
+- `credito`: el texto "Diseño y desarrollo web: Kobalytics" del pie de página. Si pones una dirección en `url` (por ejemplo `"https://kobalytics.com"`), el nombre se vuelve un enlace.
 
 ---
 
@@ -394,7 +394,7 @@ Un apartado nuevo (galería de fotos, títulos ganados, directiva…) siempre ll
 3. **Su estilo** en `src/app/club.css`.
 4. **Una línea** en `src/app/page.tsx`, en la posición donde debe salir.
 
-Esto requiere conocimientos de React. **Recomendación:** pídelo a KObalytics indicando qué apartado quieres y dónde, y se entrega con su JSON listo para editar.
+Esto requiere conocimientos de React. **Recomendación:** pídelo a Kobalytics indicando qué apartado quieres y dónde, y se entrega con su JSON listo para editar.
 
 ---
 
@@ -496,4 +496,4 @@ La forma más fácil de actualizar la web: **https://ruminahuisc.com/admin/**. T
 
 ---
 
-*Web y guía desarrolladas por **KObalytics** para Rumiñahui S.C. — El Pedregal, Ecuador.*
+*Web y guía desarrolladas por **Kobalytics** para Rumiñahui S.C. — El Pedregal, Ecuador.*

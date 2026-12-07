@@ -9,7 +9,7 @@ Hecha con Next.js 16 y exportada como **sitio estático** (carpeta `out/`), list
 
 > 📘 **¿Vas a mantener la web? Lee la [Guía de uso (GUIA.md)](GUIA.md):** cómo editar cada parte paso a paso desde GitHub, fotos, errores, quitar o añadir apartados y páginas.
 
-Desarrollada por **KObalytics**.
+Desarrollada por **Kobalytics**.
 
 ## Páginas
 
@@ -125,4 +125,4 @@ El diseño se basó en la estructura, la maquetación y las medidas de un sitio 
 
 ---
 
-Desarrollo: **KObalytics** · Cliente: Rumiñahui S.C., El Pedregal, Ecuador.
+Desarrollo: **Kobalytics** · Cliente: Rumiñahui S.C., El Pedregal, Ecuador.
