@@ -96,7 +96,7 @@ Todos están en `src/data/`.
   "whatsapp": "593987654321",
   "whatsappTexto": "+593 98 765 4321",
   "mensajeWhatsapp": "Hola Rumiñahui S.C., quiero más información.",
-  "email": "ruminahuisportingclub@gmail.com",
+  "email": "contacto@ruminahuisc.com",
   ...
 }
 ```
@@ -419,6 +419,7 @@ La web está en **https://ruminahuisc.com** (también responde en `www.ruminahui
 - El dominio se compró en Cloudflare Registrar el 7 de diciembre de 2026 ($11,17 al año) y **se renueva solo** cada año: revisa que la tarjeta de la cuenta de Cloudflare siga vigente antes del 7 de diciembre.
 - Los dos dominios están conectados en **Workers & Pages → ruminahui-sc → Custom domains**.
 - La dirección también está en `metadataBase` de `src/app/layout.tsx` (vistas previas al compartir en WhatsApp y Facebook) y en `site_url` de `public/admin/config.yml`. Si algún día cambia el dominio, cámbialo en esos dos sitios.
+- **Correo:** `contacto@ruminahuisc.com` reenvía todo al Gmail `ruminahuisportingclub@gmail.com` (Cloudflare → **Email Routing → ruminahuisc.com → Routing rules**). Ahí puedes crear más direcciones, por ejemplo `escuela@` o `presidencia@`, cada una hacia el correo que quieras (el correo destino debe verificarse una vez). Para responder desde Gmail se ve el Gmail como remitente.
 
 ---
 
