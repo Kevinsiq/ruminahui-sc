@@ -10,5 +10,14 @@
   <body>
     <!-- Sveltia CMS: edita los JSON de src/data y guarda los cambios en GitHub (Cloudflare publica solo). -->
     <script src="https://unpkg.com/@sveltia/cms@0.270.0/dist/sveltia-cms.js"></script>
+    <script>
+      // El acceso es solo con token: se oculta «Sign In with GitHub» (no hay servidor OAuth configurado
+      // y se quedaba colgado en «Signing in…»).
+      new MutationObserver(() => {
+        for (const b of document.querySelectorAll("button")) {
+          if (b.textContent.trim() === "Sign In with GitHub") b.style.display = "none";
+        }
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    </script>
   </body>
 </html>

@@ -485,7 +485,8 @@ La forma más fácil de actualizar la web: **https://ruminahuisc.com/admin/**. T
 3. El navegador recuerda la sesión. Para salir: menú de la cuenta (arriba a la derecha) → *Sign Out*.
 
 > El token es como una contraseña: no lo compartas ni lo mandes por WhatsApp. Si se filtra, bórralo en la misma página de GitHub y crea otro.
-> El botón *Sign In with GitHub* no está configurado; usa siempre *Sign In Using Access Token*.
+> Se entra siempre con *Sign In Using Access Token* (el botón «Sign In with GitHub» está oculto porque no está configurado).
+> Cada dirección guarda su propia sesión: si antes entrabas por `ruminahui-sc.pages.dev/admin`, en `ruminahuisc.com/admin` tienes que pegar el token otra vez (o crear uno nuevo si ya no lo tienes).
 
 ### Buenas prácticas
 - **Fotos:** se reducen solas al subirlas (máximo 2000 px, formato WebP, sin datos de GPS) y se guardan en `public/fotos/subidas/`.
