@@ -15,7 +15,8 @@
       // y se quedaba colgado en «Signing in…»).
       new MutationObserver(() => {
         for (const b of document.querySelectorAll("button")) {
-          if (b.textContent.trim() === "Sign In with GitHub") b.style.display = "none";
+          const t = b.textContent.replace(/[^\w ]/g, "").trim(); // el texto trae caracteres invisibles alrededor de «GitHub»
+          if (t === "Sign In with GitHub") b.style.display = "none";
         }
       }).observe(document.documentElement, { childList: true, subtree: true });
     </script>
