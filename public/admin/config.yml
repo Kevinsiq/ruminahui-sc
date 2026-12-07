@@ -1,0 +1,360 @@
+# Panel de edición (Sveltia CMS). Cada colección edita un archivo de src/data.
+# Al guardar, el panel hace un commit en GitHub y Cloudflare vuelve a publicar la web (1-2 minutos).
+backend:
+  name: github
+  repo: Kevinsiq/ruminahui-sc
+  branch: main
+  commit_messages:
+    create: "Panel: crear {{collection}} {{slug}}"
+    update: "Panel: actualizar {{collection}} {{slug}}"
+    delete: "Panel: borrar {{collection}} {{slug}}"
+    uploadMedia: "Panel: subir {{path}}"
+    deleteMedia: "Panel: borrar {{path}}"
+
+site_url: https://ruminahui-sc.pages.dev
+display_url: https://ruminahui-sc.pages.dev
+logo:
+  src: /escudo.png
+
+media_folder: public/fotos/subidas
+public_folder: /fotos/subidas
+
+# Las fotos se reducen al subirlas (máx. 2000 px, WebP) y pierden los datos de GPS.
+media_libraries:
+  default:
+    config:
+      max_file_size: 20000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2000
+          height: 2000
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ---------- Actualidad ----------
+  - name: noticias
+    label: Noticias
+    files:
+      - name: noticias
+        label: Noticias
+        file: src/data/noticias.json
+        format: json
+        fields:
+          - name: lista
+            label: Noticias
+            label_singular: noticia
+            widget: list
+            root: true
+            summary: "{{fields.fecha}} · {{fields.titulo}}"
+            fields:
+              - { name: slug, label: "Dirección (slug)", widget: string, pattern: ["^[a-z0-9-]+$", "Solo minúsculas, números y guiones. Ej.: triunfo-ante-san-juan"], hint: "Aparece en la dirección: /noticias/slug" }
+              - { name: titulo, label: Título, widget: string }
+              - { name: categoria, label: Categoría, widget: string, default: "Primer equipo" }
+              - { name: fecha, label: Fecha, widget: datetime, time_format: false, date_format: "DD/MM/YYYY", format: "YYYY-MM-DD" }
+              - { name: resumen, label: Resumen, widget: text, hint: "Una o dos frases. Sale en la tarjeta de la noticia." }
+              - { name: imagen, label: Foto, widget: image, required: false }
+              - name: cuerpo
+                label: Texto (un párrafo por elemento)
+                label_singular: párrafo
+                widget: list
+                field: { name: parrafo, label: Párrafo, widget: text }
+
+  - name: partidos
+    label: Partidos
+    files:
+      - name: partidos
+        label: Partidos y resultados
+        file: src/data/partidos.json
+        format: json
+        fields:
+          - name: lista
+            label: Partidos
+            label_singular: partido
+            widget: list
+            root: true
+            summary: "{{fields.fecha}} · {{fields.local}} vs {{fields.visitante}}"
+            fields:
+              - { name: fecha, label: Fecha y hora, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", date_format: "DD/MM/YYYY", time_format: "HH:mm" }
+              - { name: competicion, label: Competición, widget: string, default: "Liga de Mejía" }
+              - { name: jornada, label: "Jornada / fase", widget: string, hint: "Ej.: Fecha 3, Semifinal" }
+              - { name: local, label: Equipo local, widget: string, hint: "Escribe exactamente «Rumiñahui S.C.» para nuestro club." }
+              - { name: visitante, label: Equipo visitante, widget: string }
+              - { name: golesLocal, label: Goles local, widget: number, value_type: int, min: 0, required: false, hint: "Vacío si aún no se juega." }
+              - { name: golesVisitante, label: Goles visitante, widget: number, value_type: int, min: 0, required: false, hint: "Vacío si aún no se juega." }
+              - { name: cancha, label: Cancha, widget: string }
+
+  - name: tabla
+    label: Clasificación
+    files:
+      - name: tabla
+        label: Tabla de posiciones
+        file: src/data/tabla.json
+        format: json
+        fields:
+          - { name: liga, label: Liga, widget: string }
+          - { name: temporada, label: Temporada, widget: string }
+          - { name: actualizado, label: Actualizada el, widget: datetime, time_format: false, date_format: "DD/MM/YYYY", format: "YYYY-MM-DD" }
+          - name: equipos
+            label: Equipos
+            label_singular: equipo
+            widget: list
+            required: false
+            summary: "{{fields.equipo}}"
+            hint: "Los puntos y el orden se calculan solos."
+            fields:
+              - { name: equipo, label: Equipo, widget: string }
+              - { name: pj, label: Jugados, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: pg, label: Ganados, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: pe, label: Empatados, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: pp, label: Perdidos, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: gf, label: Goles a favor, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: gc, label: Goles en contra, widget: number, value_type: int, min: 0, default: 0 }
+
+  # ---------- Club ----------
+  - name: plantilla
+    label: Plantilla
+    files:
+      - name: jugadores
+        label: Jugadores
+        file: src/data/jugadores.json
+        format: json
+        fields:
+          - name: lista
+            label: Jugadores
+            label_singular: jugador
+            widget: list
+            root: true
+            summary: "{{fields.dorsal}} · {{fields.nombre}}"
+            hint: "Publica solo nombre, dorsal y puesto. Nunca cédula, fecha de nacimiento, dirección ni teléfono."
+            fields:
+              - { name: dorsal, label: Dorsal, widget: number, value_type: int, min: 0 }
+              - { name: nombre, label: "Nombre y apellido", widget: string }
+              - { name: posicion, label: Grupo, widget: select, options: [Portero, Defensa, Mediocampista, Delantero] }
+              - { name: puesto, label: Puesto exacto, widget: string, required: false, hint: "Ej.: Lateral derecho" }
+              - { name: imagen, label: Foto, widget: image, required: false, hint: "Solo con la autorización firmada del jugador." }
+
+  - name: palmares
+    label: Palmarés
+    files:
+      - name: logros
+        label: Logros
+        file: src/data/logros.json
+        format: json
+        fields:
+          - name: lista
+            label: Logros
+            label_singular: logro
+            widget: list
+            root: true
+            summary: "{{fields.anio}} · {{fields.torneo}} · {{fields.resultado}}"
+            fields:
+              - { name: id, label: "Identificador", widget: string, pattern: ["^[a-z0-9-]+$", "Solo minúsculas, números y guiones. Ej.: mejia-2026"] }
+              - { name: anio, label: Año, widget: number, value_type: int }
+              - { name: torneo, label: Torneo, widget: string }
+              - { name: categoria, label: Categoría, widget: string, required: false }
+              - { name: resultado, label: Resultado, widget: string, hint: "Ej.: Campeón, Tercer lugar" }
+              - name: tipo
+                label: Tipo
+                widget: select
+                options:
+                  - { label: Campeón, value: campeon }
+                  - { label: Subcampeón, value: subcampeon }
+                  - { label: Tercer lugar, value: bronce }
+                  - { label: Ascenso, value: ascenso }
+                  - { label: Participación, value: participacion }
+              - { name: ascenso, label: "¿Hubo ascenso?", widget: boolean, required: false, default: false }
+              - { name: portada, label: Foto de portada, widget: image, required: false }
+              - name: fotos
+                label: Galería
+                label_singular: foto
+                widget: list
+                required: false
+                field: { name: foto, label: Foto, widget: image }
+
+  - name: portada
+    label: Portada (slider)
+    files:
+      - name: slides
+        label: Slider de la portada
+        file: src/data/slides.json
+        format: json
+        fields:
+          - name: lista
+            label: Slides
+            label_singular: slide
+            widget: list
+            root: true
+            summary: "{{fields.titulo}}"
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+              - { name: imagen, label: Foto (horizontal), widget: image, required: false }
+              - name: botones
+                label: Botones
+                label_singular: botón
+                widget: list
+                required: false
+                fields:
+                  - { name: texto, label: Texto, widget: string }
+                  - { name: url, label: Enlace, widget: string, hint: "Ej.: /plantilla, /palmares" }
+
+  - name: patrocinadores
+    label: Patrocinadores
+    files:
+      - name: patrocinadores
+        label: Patrocinadores
+        file: src/data/patrocinadores.json
+        format: json
+        fields:
+          - name: lista
+            label: Grupos
+            label_singular: grupo
+            widget: list
+            root: true
+            summary: "{{fields.grupo}}"
+            hint: "Publica un logo solo con permiso del patrocinador."
+            fields:
+              - { name: grupo, label: "Grupo (ej. Principales)", widget: string }
+              - name: items
+                label: Patrocinadores
+                label_singular: patrocinador
+                widget: list
+                fields:
+                  - { name: nombre, label: Nombre, widget: string }
+                  - { name: logo, label: Logo, widget: image, required: false }
+                  - { name: url, label: Web o red social, widget: string, required: false }
+
+  - name: escuela
+    label: Escuela de fútbol
+    files:
+      - name: escuela
+        label: Escuela de fútbol
+        file: src/data/escuela.json
+        format: json
+        fields:
+          - { name: titulo, label: Título, widget: string }
+          - { name: texto, label: Texto, widget: text }
+          - { name: imagen, label: Foto del banner, widget: image, required: false, hint: "Sin primeros planos de niños sin autorización de sus representantes." }
+          - name: categorias
+            label: Categorías
+            label_singular: categoría
+            widget: list
+            required: false
+            hint: "Si está vacía, la escuela no se muestra en la web."
+            fields:
+              - { name: nombre, label: "Nombre (ej. Sub-10)", widget: string }
+              - { name: edades, label: Edades, widget: string }
+              - { name: horario, label: Horario, widget: string }
+
+  - name: socios
+    label: Hazte socio
+    files:
+      - name: socios
+        label: Tarjetas de la portada
+        file: src/data/socios.json
+        format: json
+        fields:
+          - name: lista
+            label: Tarjetas
+            label_singular: tarjeta
+            widget: list
+            root: true
+            summary: "{{fields.titulo}}"
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+              - { name: boton, label: Texto del botón, widget: string }
+              - { name: mensajeWhatsapp, label: Mensaje de WhatsApp, widget: string }
+
+  # ---------- Configuración ----------
+  - name: club
+    label: Datos del club
+    files:
+      - name: club
+        label: Datos del club
+        file: src/data/club.json
+        format: json
+        fields:
+          - { name: nombre, label: Nombre, widget: string }
+          - { name: nombreCorto, label: Nombre corto, widget: string }
+          - { name: barrio, label: Barrio, widget: string }
+          - { name: pais, label: País, widget: string }
+          - { name: fundacion, label: Año de fundación, widget: number, value_type: int }
+          - { name: lema, label: Lema, widget: string }
+          - { name: descripcion, label: "Descripción (Google y redes)", widget: text }
+          - { name: liga, label: Liga, widget: string }
+          - name: credito
+            label: Crédito de la web
+            widget: object
+            fields:
+              - { name: texto, label: Texto, widget: string }
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: url, label: Web, widget: string, required: false }
+          - name: historia
+            label: Historia (portada)
+            widget: object
+            fields:
+              - { name: texto, label: Texto, widget: text }
+              - { name: resaltado, label: Frase resaltada, widget: string }
+              - { name: boton, label: Texto del botón, widget: string }
+          - name: contacto
+            label: Contacto
+            widget: object
+            fields:
+              - { name: whatsapp, label: "WhatsApp (593 + número sin el 0)", widget: string, pattern: ["^593\\d{9}$", "Formato: 5939XXXXXXXX"] }
+              - { name: whatsappTexto, label: WhatsApp como se muestra, widget: string }
+              - { name: mensajeWhatsapp, label: Mensaje inicial de WhatsApp, widget: string }
+              - { name: email, label: Correo, widget: string }
+              - { name: direccion, label: Dirección, widget: string }
+              - { name: ciudad, label: Ciudad, widget: string }
+              - { name: horario, label: "Horario (vacío = no se muestra)", widget: string, required: false }
+          - name: redes
+            label: Redes sociales
+            label_singular: red
+            widget: list
+            required: false
+            hint: "Pon solo perfiles reales del club."
+            fields:
+              - { name: nombre, label: "Nombre (ej. Facebook)", widget: string }
+              - { name: url, label: Enlace al perfil, widget: string }
+          - name: menu
+            label: Menú principal
+            label_singular: enlace
+            widget: list
+            fields:
+              - { name: texto, label: Texto, widget: string }
+              - { name: url, label: Enlace, widget: string }
+          - name: menuDesplegable
+            label: Menú desplegable
+            label_singular: grupo
+            widget: list
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - name: enlaces
+                label: Enlaces
+                label_singular: enlace
+                widget: list
+                fields:
+                  - { name: texto, label: Texto, widget: string }
+                  - { name: url, label: Enlace, widget: string }
+
+  - name: legal
+    label: Datos legales
+    files:
+      - name: datos-legales
+        label: Responsable de los datos
+        file: src/data/datos-legales.json
+        format: json
+        fields:
+          - { name: razonSocial, label: Razón social, widget: string }
+          - { name: ruc, label: "RUC o acuerdo ministerial", widget: string }
+          - { name: representante, label: Representante legal, widget: string }
+          - { name: direccion, label: Dirección, widget: string }
+          - { name: emailDatos, label: Correo para temas de datos personales, widget: string }
+          - { name: actualizado, label: Fecha de la política, widget: datetime, time_format: false, date_format: "DD/MM/YYYY", format: "YYYY-MM-DD" }

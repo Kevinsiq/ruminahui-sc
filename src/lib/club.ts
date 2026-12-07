@@ -9,6 +9,7 @@ import patrocinadoresData from "@/data/patrocinadores.json";
 import escuelaData from "@/data/escuela.json";
 import sociosData from "@/data/socios.json";
 import legalData from "@/data/legal.json";
+import datosLegalesData from "@/data/datos-legales.json";
 import logrosData from "@/data/logros.json";
 
 export interface Enlace { texto: string; url: string }
@@ -44,8 +45,8 @@ export interface Partido {
   jornada: string;
   local: string;
   visitante: string;
-  golesLocal: number | null;
-  golesVisitante: number | null;
+  golesLocal?: number | null;
+  golesVisitante?: number | null;
   cancha: string;
 }
 export interface FilaTabla { equipo: string; pj: number; pg: number; pe: number; pp: number; gf: number; gc: number }
@@ -109,7 +110,8 @@ export interface Legal {
   avisoEscuela: string;
   paginas: Record<"privacidad" | "aviso-legal" | "cookies", PaginaLegal>;
 }
-export const legal = legalData as Legal;
+const { actualizado: fechaLegal, ...responsable } = datosLegalesData;
+export const legal = { ...legalData, responsable, actualizado: fechaLegal } as Legal;
 
 /** Reemplaza {club}, {ruc}, {email}… en los textos de legal.json. */
 export function textoLegal(s: string) {
@@ -132,7 +134,7 @@ export function textoLegal(s: string) {
 export const POSICIONES = ["Portero", "Defensa", "Mediocampista", "Delantero"] as const;
 
 /** Un partido está jugado cuando tiene goles cargados en el JSON. */
-export const jugado = (p: Partido) => p.golesLocal !== null && p.golesVisitante !== null;
+export const jugado = (p: Partido) => p.golesLocal != null && p.golesVisitante != null;
 export const esClub = (equipo: string) => equipo.trim().toLowerCase() === club.nombre.toLowerCase();
 
 export const resultados = partidos.filter(jugado).reverse();

@@ -22,6 +22,7 @@ Elaborada por **KObalytics**.
 13. [Dominio propio](#13-dominio-propio)
 14. [Trabajar desde tu computadora (opcional)](#14-trabajar-desde-tu-computadora-opcional)
 15. [Páginas legales y protección de datos](#15-páginas-legales-y-protección-de-datos)
+16. [Panel de edición (/admin)](#16-panel-de-edición-admin)
 
 ---
 
@@ -464,6 +465,36 @@ La web tiene tres páginas legales enlazadas en el pie: **/privacidad**, **/avis
 4. La lista completa de lo que el club debe hacer fuera de la web (autorizaciones de fotos de menores, permisos de patrocinadores, cómo responder solicitudes) está en [`docs/CUMPLIMIENTO-LEGAL.md`](docs/CUMPLIMIENTO-LEGAL.md).
 
 > Si algún día añades estadísticas de visitas (Google Analytics, etc.), un formulario que guarde datos o una tienda, hay que añadir un aviso de cookies y revisar la política antes de publicarlo.
+
+---
+
+## 16. Panel de edición (/admin)
+
+La forma más fácil de actualizar la web: **https://ruminahui-sc.pages.dev/admin/**. Tiene formularios para noticias, partidos, tabla, plantilla, palmarés, slider, patrocinadores, escuela, datos del club y datos legales. Al guardar, el panel guarda el cambio en GitHub y la web se actualiza sola en 1-2 minutos.
+
+### Dar acceso a una persona de la directiva (lo hace el dueño del repositorio)
+1. La persona crea una cuenta gratis en https://github.com.
+2. En el repositorio `ruminahui-sc` → **Settings → Collaborators → Add people** → escribe su usuario. Le llega una invitación por correo y la acepta.
+
+### Entrar al panel (cada persona, una sola vez)
+1. Crea un token en https://github.com/settings/personal-access-tokens/new
+   - **Token name:** Panel web Rumiñahui
+   - **Expiration:** 1 año (cuando caduque, se crea otro igual)
+   - **Repository access:** *Only select repositories* → `Kevinsiq/ruminahui-sc`
+   - **Permissions → Repository permissions → Contents:** *Read and write*
+   - Pulsa **Generate token** y copia el código (empieza por `github_pat_`).
+2. Abre `/admin/` → **Sign In Using Access Token** → pega el código.
+3. El navegador recuerda la sesión. Para salir: menú de la cuenta (arriba a la derecha) → *Sign Out*.
+
+> El token es como una contraseña: no lo compartas ni lo mandes por WhatsApp. Si se filtra, bórralo en la misma página de GitHub y crea otro.
+> El botón *Sign In with GitHub* no está configurado; usa siempre *Sign In Using Access Token*.
+
+### Buenas prácticas
+- **Fotos:** se reducen solas al subirlas (máximo 2000 px, formato WebP, sin datos de GPS) y se guardan en `public/fotos/subidas/`.
+- **Noticias:** la *dirección (slug)* va en minúsculas y con guiones, por ejemplo `triunfo-ante-san-juan`.
+- **Partidos:** deja los goles vacíos hasta que se juegue. Escribe nuestro club exactamente como **Rumiñahui S.C.** para que se marque como local o visitante.
+- **Datos personales:** en la plantilla, solo nombre, dorsal y puesto. Nunca cédulas, fechas de nacimiento ni teléfonos.
+- Las secciones vacías (partidos, tabla, noticias, patrocinadores, escuela) no se ven en la web. En cuanto agregues el primer elemento, aparecen solas.
 
 ---
 

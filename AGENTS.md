@@ -26,7 +26,7 @@ Static website for the neighbourhood football club Rumiñahui S.C. (El Pedregal,
 ## Project Structure
 ```
 src/data/            # editable content (JSON)
-src/app/             # routes: /, /plantilla, /calendario, /noticias, /noticias/[slug], /palmares, /privacidad, /aviso-legal, /cookies
+src/app/             # routes (panel de edición en public/admin): /, /plantilla, /calendario, /noticias, /noticias/[slug], /palmares, /privacidad, /aviso-legal, /cookies
 src/components/club/ # section components
 src/lib/club.ts      # typed data access + helpers
 public/              # escudo.png, fotos/

@@ -1,13 +1,5 @@
 {
-  "_ayuda": "Completa los campos marcados [Por completar]. En los textos puedes usar {club}, {razonSocial}, {ruc}, {representante}, {direccion}, {email}, {emailDatos}, {whatsapp}, {credito} y {actualizado}: se reemplazan solos.",
-  "responsable": {
-    "razonSocial": "Club Deportivo Especializado Formativo «Rumiñahui Sporting Club»",
-    "ruc": "[Por completar: RUC o número de acuerdo ministerial / registro]",
-    "representante": "César Quiña, presidente",
-    "direccion": "[Por completar: dirección de la sede o cancha], Machachi, cantón Mejía, Pichincha",
-    "emailDatos": "ruminahuisportingclub@gmail.com"
-  },
-  "actualizado": "2026-12-07",
+  "_ayuda": "Los datos del responsable (razón social, RUC, dirección…) y la fecha están en datos-legales.json. En los textos puedes usar {club}, {razonSocial}, {ruc}, {representante}, {direccion}, {email}, {emailDatos}, {whatsapp}, {credito} y {actualizado}: se reemplazan solos.",
   "enlaces": [
     { "texto": "Política de privacidad", "url": "/privacidad" },
     { "texto": "Aviso legal", "url": "/aviso-legal" },
@@ -182,6 +174,10 @@
         {
           "titulo": "Servicios de terceros",
           "parrafos": ["Solo si haces clic en un enlace de WhatsApp, Facebook, Instagram, TikTok, YouTube o de un patrocinador sales de esta web. Esos servicios pueden usar sus propias cookies según sus políticas."]
+        },
+        {
+          "titulo": "Panel de edición",
+          "parrafos": ["La página /admin es solo para las personas de la directiva que actualizan la web. Al iniciar sesión, el panel guarda su sesión en el navegador de quien edita. Los visitantes de la web no usan ese panel."]
         },
         {
           "titulo": "Si esto cambia",
