@@ -1,14 +1,86 @@
 [
-  { "dorsal": 24, "nombre": "Elvis Jaguaco", "posicion": "Portero", "puesto": "Arquero", "imagen": "" },
-  { "dorsal": 2, "nombre": "Kevin Iza", "posicion": "Defensa", "puesto": "Lateral derecho", "imagen": "" },
-  { "dorsal": 3, "nombre": "Edgar Quillupangui", "posicion": "Defensa", "puesto": "Defensa central", "imagen": "" },
-  { "dorsal": 16, "nombre": "Henry Pillajo", "posicion": "Defensa", "puesto": "Lateral izquierdo", "imagen": "" },
-  { "dorsal": 51, "nombre": "Fernando Apugllón", "posicion": "Defensa", "puesto": "Defensa central", "imagen": "" },
-  { "dorsal": 7, "nombre": "Danilo Jaguaco", "posicion": "Mediocampista", "puesto": "Mediocentro defensivo", "imagen": "" },
-  { "dorsal": 11, "nombre": "Leonardo Jaguaco", "posicion": "Mediocampista", "puesto": "Volante izquierdo", "imagen": "" },
-  { "dorsal": 17, "nombre": "Marco Guano", "posicion": "Mediocampista", "puesto": "Mediocentro", "imagen": "" },
-  { "dorsal": 29, "nombre": "Andy Chafla", "posicion": "Mediocampista", "puesto": "Volante derecho", "imagen": "" },
-  { "dorsal": 30, "nombre": "Adrian Changoluisa", "posicion": "Mediocampista", "puesto": "Volante de creación", "imagen": "" },
-  { "dorsal": 35, "nombre": "Carlos Yánez", "posicion": "Mediocampista", "puesto": "Volante derecho", "imagen": "" },
-  { "dorsal": 10, "nombre": "Roberth Quillupangui", "posicion": "Delantero", "puesto": "Delantero centro", "imagen": "" }
+  {
+    "dorsal": 24,
+    "nombre": "Elvis Jaguaco",
+    "posicion": "Portero",
+    "puesto": "Arquero",
+    "imagen": "/fotos/subidas/24.webp"
+  },
+  {
+    "dorsal": 2,
+    "nombre": "Kevin Iza",
+    "posicion": "Defensa",
+    "puesto": "Lateral derecho",
+    "imagen": "/fotos/subidas/2.webp"
+  },
+  {
+    "dorsal": 3,
+    "nombre": "Edgar Quillupangui",
+    "posicion": "Defensa",
+    "puesto": "Defensa central",
+    "imagen": "/fotos/subidas/3.webp"
+  },
+  {
+    "dorsal": 16,
+    "nombre": "Henry Pillajo",
+    "posicion": "Defensa",
+    "puesto": "Lateral izquierdo",
+    "imagen": "/fotos/subidas/16.webp"
+  },
+  {
+    "dorsal": 51,
+    "nombre": "Fernando Apugllón",
+    "posicion": "Defensa",
+    "puesto": "Defensa central",
+    "imagen": "/fotos/subidas/51.webp"
+  },
+  {
+    "dorsal": 7,
+    "nombre": "Danilo Jaguaco",
+    "posicion": "Mediocampista",
+    "puesto": "Mediocentro defensivo",
+    "imagen": "/fotos/subidas/7.webp"
+  },
+  {
+    "dorsal": 11,
+    "nombre": "Leonardo Jaguaco",
+    "posicion": "Mediocampista",
+    "puesto": "Volante izquierdo",
+    "imagen": "/fotos/subidas/11.webp"
+  },
+  {
+    "dorsal": 17,
+    "nombre": "Marco Guano",
+    "posicion": "Mediocampista",
+    "puesto": "Mediocentro",
+    "imagen": "/fotos/subidas/17.webp"
+  },
+  {
+    "dorsal": 29,
+    "nombre": "Andy Chafla",
+    "posicion": "Mediocampista",
+    "puesto": "Volante derecho",
+    "imagen": "/fotos/subidas/29.webp"
+  },
+  {
+    "dorsal": 30,
+    "nombre": "Adrian Changoluisa",
+    "posicion": "Mediocampista",
+    "puesto": "Volante de creación",
+    "imagen": "/fotos/subidas/30.webp"
+  },
+  {
+    "dorsal": 35,
+    "nombre": "Carlos Yánez",
+    "posicion": "Mediocampista",
+    "puesto": "Volante derecho",
+    "imagen": "/fotos/subidas/35.webp"
+  },
+  {
+    "dorsal": 10,
+    "nombre": "Roberth Quillupangui",
+    "posicion": "Delantero",
+    "puesto": "Delantero centro",
+    "imagen": "/fotos/subidas/10.webp"
+  }
 ]
