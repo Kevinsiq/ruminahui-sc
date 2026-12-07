@@ -49,6 +49,7 @@
       "titulo": "Primer equipo",
       "enlaces": [
         { "texto": "Plantilla", "url": "/plantilla" },
+        { "texto": "Estadísticas", "url": "/plantilla#estadisticas" },
         { "texto": "Calendario y resultados", "url": "/calendario" },
         { "texto": "Clasificación", "url": "/calendario#clasificacion" }
       ]

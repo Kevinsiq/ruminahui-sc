@@ -88,6 +88,25 @@ collections:
               - { name: golesLocal, label: Goles local, widget: number, value_type: int, min: 0, required: false, hint: "Vacío si aún no se juega." }
               - { name: golesVisitante, label: Goles visitante, widget: number, value_type: int, min: 0, required: false, hint: "Vacío si aún no se juega." }
               - { name: cancha, label: Cancha, widget: string }
+              - name: goles
+                label: "Goles de Rumiñahui"
+                label_singular: gol
+                widget: list
+                required: false
+                summary: "Gol del {{fields.dorsal}}"
+                hint: "Agrega uno por cada gol nuestro, con el dorsal de quien lo marcó. Así se arman solas las estadísticas."
+                fields:
+                  - { name: dorsal, label: "Dorsal del goleador", widget: number, value_type: int, min: 0 }
+                  - { name: asistencia, label: "Dorsal de quien asistió", widget: number, value_type: int, min: 0, required: false, hint: "Vacío si no hubo asistencia." }
+              - name: tarjetas
+                label: "Tarjetas de Rumiñahui"
+                label_singular: tarjeta
+                widget: list
+                required: false
+                summary: "{{fields.tipo}} · {{fields.dorsal}}"
+                fields:
+                  - { name: dorsal, label: Dorsal, widget: number, value_type: int, min: 0 }
+                  - { name: tipo, label: Tarjeta, widget: select, options: [Amarilla, Roja], default: Amarilla }
 
   - name: tabla
     label: Clasificación

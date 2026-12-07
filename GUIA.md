@@ -131,6 +131,22 @@ pasa a
 
 El partido pasa solo a **Resultados** y la cuenta regresiva salta al siguiente partido.
 
+### Cargar goleadores, asistencias y tarjetas (estadísticas)
+
+En el panel (/admin → Partidos), abre el partido ya jugado y usa:
+
+- **Goles de Rumiñahui:** agrega **un gol por cada gol nuestro**, con el dorsal de quien lo marcó y, si hubo, el dorsal de quien dio la asistencia. Si el 7 hizo dos goles, agrega dos goles con el dorsal 7.
+- **Tarjetas de Rumiñahui:** una por cada tarjeta, con el dorsal y si fue amarilla o roja.
+
+En el archivo `partidos.json` se ve así:
+
+```json
+"goles": [{ "dorsal": 7, "asistencia": 11 }, { "dorsal": 7 }],
+"tarjetas": [{ "dorsal": 3, "tipo": "Amarilla" }]
+```
+
+La web suma todo sola: en **/plantilla#estadisticas** aparecen goleadores, asistencias, tarjetas y una tabla por jugador; cada tarjeta de jugador muestra sus goles y en **Calendario** se ven los goleadores de cada partido. La sección y su enlace en el menú aparecen solos con el primer dato cargado. Los dorsales deben coincidir con los de la plantilla. Al empezar una temporada nueva, borra (o guarda aparte) los partidos de la anterior para que las estadísticas empiecen de cero.
+
 ### Añadir un partido nuevo
 
 Copia un bloque completo, desde `{` hasta `},`, pégalo debajo y cámbialo:

@@ -48,6 +48,10 @@ export interface Partido {
   golesLocal?: number | null;
   golesVisitante?: number | null;
   cancha: string;
+  /** Un elemento por cada gol de nuestro club (dorsal del autor y, si hubo, de quien asistió). */
+  goles?: { dorsal: number; asistencia?: number | null }[];
+  /** Tarjetas de nuestros jugadores. */
+  tarjetas?: { dorsal: number; tipo: "Amarilla" | "Roja" }[];
 }
 export interface FilaTabla { equipo: string; pj: number; pg: number; pe: number; pp: number; gf: number; gc: number }
 export interface Tabla { liga: string; temporada: string; actualizado: string; equipos: FilaTabla[] }
@@ -138,6 +142,37 @@ export const jugado = (p: Partido) => p.golesLocal != null && p.golesVisitante !
 export const esClub = (equipo: string) => equipo.trim().toLowerCase() === club.nombre.toLowerCase();
 
 export const resultados = partidos.filter(jugado).reverse();
+
+// ---- Estadísticas de jugadores: se calculan solas con los goles y tarjetas de cada partido ----
+export interface Estadistica { jugador: Jugador; goles: number; asistencias: number; amarillas: number; rojas: number }
+export const estadisticas: Estadistica[] = jugadores.map((j) => {
+  const e = { jugador: j, goles: 0, asistencias: 0, amarillas: 0, rojas: 0 };
+  for (const p of partidos.filter(jugado)) {
+    for (const g of p.goles ?? []) {
+      if (g.dorsal === j.dorsal) e.goles++;
+      if (g.asistencia === j.dorsal) e.asistencias++;
+    }
+    for (const t of p.tarjetas ?? []) {
+      if (t.dorsal !== j.dorsal) continue;
+      if (t.tipo === "Roja") e.rojas++;
+      else e.amarillas++;
+    }
+  }
+  return e;
+});
+export const estadisticaDe = (dorsal: number) => estadisticas.find((e) => e.jugador.dorsal === dorsal);
+/** Ranking por un dato (sin ceros); en empate, menos dorsal primero. */
+export const ranking = (dato: "goles" | "asistencias" | "amarillas" | "rojas") =>
+  estadisticas.filter((e) => e[dato] > 0).sort((a, b) => b[dato] - a[dato] || a.jugador.dorsal - b.jugador.dorsal);
+/** Nombres de los goleadores de un partido: «Danilo Jaguaco (2), Leonardo Jaguaco». */
+export function goleadoresPartido(p: Partido) {
+  const cuenta = new Map<number, number>();
+  for (const g of p.goles ?? []) cuenta.set(g.dorsal, (cuenta.get(g.dorsal) ?? 0) + 1);
+  return [...cuenta].map(([d, n]) => {
+    const nombre = jugadores.find((j) => j.dorsal === d)?.nombre ?? `#${d}`;
+    return n > 1 ? `${nombre} (${n})` : nombre;
+  }).join(", ");
+}
 export const proximos = partidos.filter((p) => !jugado(p));
 
 export function waLink(mensaje = club.contacto.mensajeWhatsapp) {
@@ -196,6 +231,7 @@ export const hayPartidos = partidos.length > 0;
 export const hayTabla = tabla.equipos.length > 0;
 export const hayNoticias = noticias.length > 0;
 export const hayEscuela = escuela.categorias.length > 0;
+export const hayEstadisticas = estadisticas.some((e) => e.goles + e.asistencias + e.amarillas + e.rojas > 0);
 export const hayPatrocinadores = patrocinadores.some((g) => g.items.length > 0);
 
 /** false si el enlace lleva a una sección que hoy no tiene datos (así no hay enlaces a páginas vacías). */
@@ -205,6 +241,7 @@ export function enlaceActivo(url: string) {
   if (u === "/calendario#clasificacion" || u === "/#clasificacion") return hayTabla;
   if (u.startsWith("/calendario")) return hayPartidos || hayTabla;
   if (u === "/#proximo-partido") return proximos.length > 0;
+  if (u === "/plantilla#estadisticas") return hayEstadisticas;
   if (u === "/#escuela") return hayEscuela;
   if (u === "/#patrocinadores") return hayPatrocinadores;
   return true;

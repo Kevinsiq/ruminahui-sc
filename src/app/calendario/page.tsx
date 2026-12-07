@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { partidos, proximos, resultados, tabla, fechaPartido, fechaLarga, esClub, jugado, hayPartidos, hayTabla, type Partido } from "@/lib/club";
+import { partidos, proximos, resultados, tabla, fechaPartido, fechaLarga, esClub, jugado, goleadoresPartido, hayPartidos, hayTabla, type Partido } from "@/lib/club";
 import { PageHero } from "@/components/club/Sections";
 import { MatchStrip } from "@/components/club/MatchStrip";
 import { Countdown } from "@/components/club/NextMatch";
@@ -31,6 +31,7 @@ function MatchRow({ p }: { p: Partido }) {
         <span className="mrow__team mrow__team--home">{p.local}<TeamBadge equipo={p.local} size={40} /></span>
         <span className="mrow__score">{jugado(p) ? `${p.golesLocal} - ${p.golesVisitante}` : "vs"}</span>
         <span className="mrow__team"><TeamBadge equipo={p.visitante} size={40} />{p.visitante}</span>
+        {p.goles?.length ? <p className="mrow__goles">⚽ {goleadoresPartido(p)}</p> : null}
       </div>
       <div className="mrow__res">
         {r && <span className={`res res--${r}`} title={r === "G" ? "Ganado" : r === "P" ? "Perdido" : "Empate"}>{r}</span>}
