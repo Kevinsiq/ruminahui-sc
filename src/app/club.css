@@ -611,7 +611,7 @@
 .squad + .squad { padding-top: 0; }
 .squad__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .pcard { overflow: hidden; border-radius: 4px; background: var(--rojo); color: var(--blanco); }
-.pcard__img { height: 380px; background: url("/escudo.png") center 42% / 62% no-repeat, linear-gradient(180deg, var(--rojo) 0%, var(--marino) 100%); }
+.pcard__img { aspect-ratio: 4 / 5; background: url("/escudo.png") center 42% / 62% no-repeat, linear-gradient(180deg, var(--rojo) 0%, var(--marino) 100%); }
 .pcard__num {
   position: absolute;
   left: 18px;
@@ -620,16 +620,20 @@
   line-height: 1;
   font-weight: 800;
   color: rgba(255, 255, 255, 0.35);
+  text-shadow: 0 2px 14px rgba(12, 31, 66, 0.45);
+  z-index: 1;
   transition: color 0.3s;
 }
 .pcard:hover .pcard__num { color: rgba(255, 255, 255, 0.85); }
+/* Fotos de jugadores (tipo carné, verticales): que no se corte la cabeza. */
+.pcard__img > img, .spot__photo > img { object-position: 50% 15%; }
+.zoom:hover .pcard__img > img { transform: scale(1.08); transform-origin: 50% 25%; }
 .pcard__body { padding: 18px 20px 22px; background: var(--marino); }
 .pcard__body p { margin: 0; }
 .pcard__name { font-size: 20px; line-height: 26px; font-weight: 700; text-transform: uppercase; font-stretch: 140%; }
 .pcard__pos { margin-top: 4px !important; font-size: 14px; opacity: 0.8; }
 @media (max-width: 1023px) {
   .squad__grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .pcard__img { height: 220px; }
   .pcard__num { font-size: 60px; left: 10px; }
   .pcard__body { padding: 12px 12px 14px; }
   .pcard__name { font-size: 14px; line-height: 18px; }
