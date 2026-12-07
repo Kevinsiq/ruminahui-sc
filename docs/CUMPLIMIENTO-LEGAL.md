@@ -50,6 +50,8 @@ Revisión hecha el 2 de diciembre de 2026 para la web https://ruminahui-sc.pages
 
 ### Autorizaciones (lo más importante)
 
+Modelos listos para imprimir: [`AUTORIZACION-IMAGEN.md`](AUTORIZACION-IMAGEN.md).
+
 - [ ] **Ficha de autorización de imagen y datos** para cada jugador adulto: permiso para publicar nombre, dorsal, edad y fotos en la web y las redes.
 - [ ] **Ficha de autorización para menores**, firmada por la madre, el padre o el representante legal. Cubre inscripción, datos de salud y uso de fotos y videos. Si el menor tiene 15 años o más, que firme también él o ella.
   - Que la autorización sea **por separado** para la inscripción y para las fotos: se puede inscribir sin aceptar fotos.

@@ -456,10 +456,11 @@ git push
 
 La web tiene tres páginas legales enlazadas en el pie: **/privacidad**, **/aviso-legal** y **/cookies**. Todo su texto está en `src/data/legal.json`.
 
-1. Abre `legal.json` y completa en `responsable` la razón social, el RUC o registro, el representante legal y la dirección. Mientras falten, salen **resaltados en amarillo** en la web.
+1. Los datos del club (razón social, RUC o registro, representante legal, dirección, correo) están en `src/data/datos-legales.json`, o en el panel: **Datos legales**. Mientras un dato diga `[Por completar…]`, esa línea **no se muestra** en la web.
 2. Si cambias algo de la política, actualiza `actualizado` con la fecha (formato `AAAA-MM-DD`).
 3. En los textos puedes escribir `{club}`, `{email}`, `{ruc}`… y la web pone el dato real.
 4. La lista completa de lo que el club debe hacer fuera de la web (autorizaciones de fotos de menores, permisos de patrocinadores, cómo responder solicitudes) está en [`docs/CUMPLIMIENTO-LEGAL.md`](docs/CUMPLIMIENTO-LEGAL.md).
+5. Los modelos de autorización de fotos para imprimir y firmar (adultos y menores) están en [`docs/AUTORIZACION-IMAGEN.md`](docs/AUTORIZACION-IMAGEN.md).
 
 > Si algún día añades estadísticas de visitas (Google Analytics, etc.), un formulario que guarde datos o una tienda, hay que añadir un aviso de cookies y revisar la política antes de publicarlo.
 

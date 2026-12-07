@@ -81,7 +81,7 @@ collections:
             summary: "{{fields.fecha}} · {{fields.local}} vs {{fields.visitante}}"
             fields:
               - { name: fecha, label: Fecha y hora, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", date_format: "DD/MM/YYYY", time_format: "HH:mm" }
-              - { name: competicion, label: Competición, widget: string, default: "Liga de Mejía" }
+              - { name: competicion, label: Competición, widget: string, default: "Liga Cantonal de Mejía" }
               - { name: jornada, label: "Jornada / fase", widget: string, hint: "Ej.: Fecha 3, Semifinal" }
               - { name: local, label: Equipo local, widget: string, hint: "Escribe exactamente «Rumiñahui S.C.» para nuestro club." }
               - { name: visitante, label: Equipo visitante, widget: string }
