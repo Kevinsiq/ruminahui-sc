@@ -41,10 +41,12 @@ Revisión hecha el 2 de diciembre de 2026 para la web https://ruminahui-sc.pages
 
 ### Urgente (antes de difundir la web)
 
-- [ ] **Completar `src/data/legal.json` → `responsable`:** razón social, RUC o número de acuerdo ministerial, representante legal y dirección. Hoy salen resaltados en amarillo.
+- [x] Razón social y representante legal cargados en `legal.json` (Club Deportivo Especializado Formativo «Rumiñahui Sporting Club», presidente César Quiña).
+- [ ] **Falta en `legal.json → responsable`:** RUC o número de acuerdo ministerial y la dirección exacta de la sede o cancha. Salen resaltados en amarillo.
 - [ ] **Cambiar el WhatsApp de ejemplo** (`593990000000` en `club.json`) por el número real.
-- [ ] **Crear o confirmar el correo** `contacto@ruminahuisc.com`, o cambiarlo en `club.json` y en `legal.json → emailDatos`. Ahí llegarán las solicitudes de datos, así que alguien debe revisarlo.
-- [ ] **Reemplazar los nombres y edades de ejemplo** de `jugadores.json` por los reales, **solo de jugadores que hayan autorizado** aparecer.
+- [x] Correo del club: `ruminahuisportingclub@gmail.com` (web y solicitudes de datos). Alguien de la directiva debe revisarlo.
+- [x] Plantilla real 2026 cargada en `jugadores.json`: solo nombre, apellido, dorsal y puesto. **No se publican** cédulas, fechas de nacimiento, edades, correos ni direcciones de la nómina.
+- [ ] **Autorización de cada jugador** para aparecer en la web. En el caso de Andy Chafla (15 años) firma él y conviene que también firme su representante.
 
 ### Autorizaciones (lo más importante)
 

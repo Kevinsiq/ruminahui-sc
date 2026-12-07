@@ -36,7 +36,7 @@ export function PlayerSpotlight({ jugadores }: { jugadores: Jugador[] }) {
         <div key={`t${j.dorsal}`} className="spot__info">
           <p className="spot__label">Plantilla · Primer equipo</p>
           <p className="spot__name wide">{j.nombre}</p>
-          <p className="spot__pos">{j.posicion}{j.edad ? ` · ${j.edad} años` : ""}</p>
+          <p className="spot__pos">{j.puesto || j.posicion}{j.edad ? ` · ${j.edad} años` : ""}</p>
         </div>
 
         <Link href="/plantilla" className="btn-pill btn-pill--light spot__btn">Ver plantilla</Link>

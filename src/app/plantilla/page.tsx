@@ -40,7 +40,7 @@ export default function PlantillaPage() {
                   </div>
                   <div className="pcard__body">
                     <p className="pcard__name">{j.nombre}</p>
-                    <p className="pcard__pos">{j.posicion}{j.edad ? ` · ${j.edad} años` : ""}</p>
+                    <p className="pcard__pos">{j.puesto || j.posicion}{j.edad ? ` · ${j.edad} años` : ""}</p>
                   </div>
                 </article>
               ))}

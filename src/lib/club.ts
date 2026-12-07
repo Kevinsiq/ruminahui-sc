@@ -50,7 +50,8 @@ export interface Partido {
 }
 export interface FilaTabla { equipo: string; pj: number; pg: number; pe: number; pp: number; gf: number; gc: number }
 export interface Tabla { liga: string; temporada: string; actualizado: string; equipos: FilaTabla[] }
-export interface Jugador { dorsal: number; nombre: string; posicion: string; edad?: number; imagen?: string }
+/** posicion agrupa la plantilla (Portero, Defensa, Mediocampista, Delantero); puesto es el detalle que se muestra. */
+export interface Jugador { dorsal: number; nombre: string; posicion: string; puesto?: string; edad?: number; imagen?: string }
 export interface Noticia {
   slug: string;
   titulo: string;

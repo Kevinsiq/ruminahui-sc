@@ -95,7 +95,7 @@ Todos están en `src/data/`.
   "whatsapp": "593987654321",
   "whatsappTexto": "+593 98 765 4321",
   "mensajeWhatsapp": "Hola Rumiñahui S.C., quiero más información.",
-  "email": "contacto@ruminahuisc.com",
+  "email": "ruminahuisportingclub@gmail.com",
   ...
 }
 ```

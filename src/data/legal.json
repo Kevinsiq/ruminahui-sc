@@ -1,13 +1,13 @@
 {
   "_ayuda": "Completa los campos marcados [Por completar]. En los textos puedes usar {club}, {razonSocial}, {ruc}, {representante}, {direccion}, {email}, {emailDatos}, {whatsapp}, {credito} y {actualizado}: se reemplazan solos.",
   "responsable": {
-    "razonSocial": "[Por completar: nombre legal del club, p. ej. Club Deportivo Barrial Rumiñahui]",
+    "razonSocial": "Club Deportivo Especializado Formativo «Rumiñahui Sporting Club»",
     "ruc": "[Por completar: RUC o número de acuerdo ministerial / registro]",
-    "representante": "[Por completar: nombre del presidente o representante legal]",
-    "direccion": "[Por completar: dirección completa de la sede o de la cancha]",
-    "emailDatos": "contacto@ruminahuisc.com"
+    "representante": "César Quiña, presidente",
+    "direccion": "[Por completar: dirección de la sede o cancha], Machachi, cantón Mejía, Pichincha",
+    "emailDatos": "ruminahuisportingclub@gmail.com"
   },
-  "actualizado": "2026-12-02",
+  "actualizado": "2026-12-07",
   "enlaces": [
     { "texto": "Política de privacidad", "url": "/privacidad" },
     { "texto": "Aviso legal", "url": "/aviso-legal" },
