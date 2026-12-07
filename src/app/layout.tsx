@@ -17,7 +17,7 @@ const roboto = Roboto_Flex({
 const title = `${club.nombre} | Club de fútbol del barrio ${club.barrio}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ruminahui-sc.pages.dev"),
+  metadataBase: new URL("https://ruminahuisc.com"),
   title: { default: title, template: `%s | ${club.nombre}` },
   description: `${club.descripcion} Partidos, resultados, plantilla, clasificación de la Liga Cantonal de Mejía, escuela de fútbol y noticias.`,
   applicationName: club.nombre,

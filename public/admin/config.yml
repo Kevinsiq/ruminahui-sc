@@ -11,8 +11,8 @@ backend:
     uploadMedia: "Panel: subir {{path}}"
     deleteMedia: "Panel: borrar {{path}}"
 
-site_url: https://ruminahui-sc.pages.dev
-display_url: https://ruminahui-sc.pages.dev
+site_url: https://ruminahuisc.com
+display_url: https://ruminahuisc.com
 logo:
   src: /escudo.png
 

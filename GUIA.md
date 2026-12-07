@@ -1,6 +1,6 @@
 # Guía de la web de Rumiñahui S.C.
 
-Manual para mantener la web **https://ruminahui-sc.pages.dev/** sin depender de nadie.
+Manual para mantener la web **https://ruminahuisc.com/** sin depender de nadie.
 Elaborada por **KObalytics**.
 
 ---
@@ -335,7 +335,7 @@ Para hacer enlaces a una parte de la portada, usa estas direcciones:
 
 ## 10. Añadir una página nueva
 
-Cada carpeta dentro de `src/app/` es una página. Ejemplo: crear `ruminahui-sc.pages.dev/historia`.
+Cada carpeta dentro de `src/app/` es una página. Ejemplo: crear `ruminahuisc.com/historia`.
 
 1. En GitHub pulsa **Add file → Create new file**.
 2. En el nombre escribe `src/app/historia/page.tsx` (al escribir `/` se crean las carpetas).
@@ -414,15 +414,11 @@ Esto requiere conocimientos de React. **Recomendación:** pídelo a KObalytics i
 
 ## 13. Dominio propio
 
-Para usar una dirección como `ruminahuisc.com` en lugar de `ruminahui-sc.pages.dev`:
+La web está en **https://ruminahuisc.com** (también responde en `www.ruminahuisc.com` y en la dirección antigua `ruminahui-sc.pages.dev`).
 
-1. Compra el dominio (en Cloudflare o en otro proveedor).
-2. En Cloudflare: **Workers & Pages → ruminahui-sc → Custom domains → Set up a custom domain**, y sigue los pasos.
-3. En `src/app/layout.tsx`, cambia esta línea por el dominio nuevo:
-   ```tsx
-   metadataBase: new URL("https://ruminahui-sc.pages.dev"),
-   ```
-   Así las vistas previas al compartir el enlace en WhatsApp y Facebook muestran bien la imagen.
+- El dominio se compró en Cloudflare Registrar el 7 de diciembre de 2026 ($11,17 al año) y **se renueva solo** cada año: revisa que la tarjeta de la cuenta de Cloudflare siga vigente antes del 7 de diciembre.
+- Los dos dominios están conectados en **Workers & Pages → ruminahui-sc → Custom domains**.
+- La dirección también está en `metadataBase` de `src/app/layout.tsx` (vistas previas al compartir en WhatsApp y Facebook) y en `site_url` de `public/admin/config.yml`. Si algún día cambia el dominio, cámbialo en esos dos sitios.
 
 ---
 
@@ -470,7 +466,7 @@ La web tiene tres páginas legales enlazadas en el pie: **/privacidad**, **/avis
 
 ## 16. Panel de edición (/admin)
 
-La forma más fácil de actualizar la web: **https://ruminahui-sc.pages.dev/admin/**. Tiene formularios para noticias, partidos, tabla, plantilla, palmarés, slider, patrocinadores, escuela, datos del club y datos legales. Al guardar, el panel guarda el cambio en GitHub y la web se actualiza sola en 1-2 minutos.
+La forma más fácil de actualizar la web: **https://ruminahuisc.com/admin/**. Tiene formularios para noticias, partidos, tabla, plantilla, palmarés, slider, patrocinadores, escuela, datos del club y datos legales. Al guardar, el panel guarda el cambio en GitHub y la web se actualiza sola en 1-2 minutos.
 
 ### Dar acceso a una persona de la directiva (lo hace el dueño del repositorio)
 1. La persona crea una cuenta gratis en https://github.com.
