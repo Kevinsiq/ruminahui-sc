@@ -38,11 +38,5 @@ next-env.d.ts
 # Vercel
 .vercel
 
-# Local settings (not project config)
-.claude/settings.local.json
-
-# User-specific skills (not part of the template)
-.claude/skills/customize/
-
-# Configuración local de vista previa (Claude)
-.claude/launch.json
+# Archivos locales del asistente de IA (no son parte de la web)
+.claude/
